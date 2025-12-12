@@ -1,0 +1,5856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Homework</title>
+  
+  <!-- Victorian Font Stack -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=IM+Fell+English:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- React -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  
+  <!-- Configuration -->
+  <script src="config/homework.js"></script>
+  <script src="config/theme.js"></script>
+  
+  <style>
+    /* =====================================================
+       HOMEWORK TEMPLATE v6.0 - VICTORIAN GOLD EDITION
+       Aesthetic: Elegant Victorian / Dark Gold
+       ===================================================== */
+    
+    :root {
+      /* Color System - Victorian Gold on Dark */
+      --color-primary: #b8860b;
+      --color-primary-light: #daa520;
+      --color-primary-dark: #8b6914;
+      --color-primary-glow: rgba(184, 134, 11, 0.4);
+      --color-secondary: #daa520;
+      --color-accent: #ffd700;
+      --color-accent-light: #ffe55c;
+      
+      /* Dark Theme Backgrounds */
+      --color-bg: #1a1a2e;
+      --color-bg-alt: #16213e;
+      --color-bg-elevated: #0f3460;
+      --color-surface: rgba(30, 30, 50, 0.9);
+      --color-surface-elevated: rgba(40, 40, 60, 0.95);
+      --color-surface-hover: rgba(184, 134, 11, 0.15);
+      --color-border: rgba(184, 134, 11, 0.3);
+      --color-border-light: rgba(184, 134, 11, 0.2);
+      --color-border-strong: #b8860b;
+      
+      /* Frost glass effect */
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      
+      /* Text on Dark */
+      --color-text: #e8e8e8;
+      --color-text-secondary: #e8e8e8;
+      --color-text-muted: #c0c0c0;
+      --color-text-inverse: #1a1a2e;
+      --color-text-gold: #daa520;
+      
+      /* Semantic Colors */
+      --color-success: #22c55e;
+      --color-success-light: rgba(34, 197, 94, 0.3);
+      --color-success-bg: rgba(34, 197, 94, 0.15);
+      --color-error: #ef4444;
+      --color-error-light: rgba(239, 68, 68, 0.3);
+      --color-error-bg: rgba(239, 68, 68, 0.15);
+      --color-warning: #f59e0b;
+      --color-warning-light: rgba(245, 158, 11, 0.3);
+      --color-warning-bg: rgba(245, 158, 11, 0.15);
+      --color-info: #3b82f6;
+      --color-info-light: rgba(59, 130, 246, 0.3);
+      --color-info-bg: rgba(59, 130, 246, 0.15);
+      
+      /* Typography - Elegant Serif */
+      --font-display: 'Cinzel', 'Fraunces', Georgia, serif;
+      --font-body: 'Crimson Text', 'IM Fell English', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      
+      /* Spacing */
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-2xl: 48px;
+      --space-3xl: 64px;
+      
+      /* Borders & Shadows */
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 20px;
+      --radius-2xl: 28px;
+      --radius-full: 9999px;
+      
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+      --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.6);
+      --shadow-gold: 0 0 30px rgba(184, 134, 11, 0.3);
+      --shadow-gold-strong: 0 5px 20px rgba(184, 134, 11, 0.4);
+      --shadow-inset-gold: inset 0 0 20px rgba(184, 134, 11, 0.1);
+      
+      /* Transitions */
+      --transition-fast: 150ms ease;
+      --transition-base: 300ms ease;
+      --transition-slow: 500ms ease;
+    }
+    
+    /* =====================================================
+       BASE STYLES
+       ===================================================== */
+    
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      background-attachment: fixed;
+      color: var(--color-text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    
+    body::before {
+      display: none;
+    }
+    
+    #root {
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* =====================================================
+       TYPOGRAPHY
+       ===================================================== */
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--color-text);
+    }
+    
+    h1 { font-size: 2.25rem; letter-spacing: 0.03em; }
+    h2 { font-size: 1.75rem; letter-spacing: 0.02em; }
+    h3 { font-size: 1.375rem; letter-spacing: 0.01em; }
+    h4 { font-size: 1.125rem; }
+    
+    p {
+      color: var(--color-text-secondary);
+    }
+    
+    strong {
+      font-weight: 600;
+      color: var(--color-text);
+    }
+    
+    /* =====================================================
+       VICTORIAN UTILITIES & ANIMATIONS
+       ===================================================== */
+    
+    .gold-glow {
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.5), 0 0 20px rgba(255, 215, 0, 0.3);
+    }
+    
+    .victorian-border {
+      border: 3px solid var(--color-primary);
+      box-shadow: var(--shadow-inset-gold), var(--shadow-gold);
+      position: relative;
+    }
+    
+    .victorian-border::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(184, 134, 11, 0.3);
+      pointer-events: none;
+      border-radius: inherit;
+    }
+    
+    .frost-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+    }
+    
+    @keyframes ghostAppear {
+      0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    
+    @keyframes scoreReveal {
+      0% { transform: scale(0.5); opacity: 0; }
+      60% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    @keyframes candleFlicker {
+      0%, 100% { opacity: 1; filter: brightness(1); }
+      50% { opacity: 0.9; filter: brightness(1.1); }
+    }
+    
+    .ghost-appear { animation: ghostAppear 0.8s ease-out; }
+    .score-reveal { animation: scoreReveal 0.6s ease-out; }
+    .candle-flicker { animation: candleFlicker 3s ease-in-out infinite; }
+    
+    /* =====================================================
+       LAYOUT
+       ===================================================== */
+    
+    .app-container {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      padding-top: var(--space-xl);
+      padding-bottom: var(--space-3xl);
+    }
+    
+    .dashboard-container {
+      max-width: 1200px;
+    }
+    
+    /* =====================================================
+       HEADER - VICTORIAN GOLD
+       ===================================================== */
+    
+    .app-header {
+      position: relative;
+      background: linear-gradient(145deg, rgba(30, 30, 50, 0.9), rgba(20, 20, 40, 0.95));
+      color: var(--color-text);
+      padding: var(--space-xl) var(--space-xl);
+      border-radius: var(--radius-lg);
+      margin-bottom: var(--space-xl);
+      border: 3px solid var(--color-primary);
+      box-shadow: var(--shadow-inset-gold), var(--shadow-gold);
+    }
+    
+    .app-header::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(184, 134, 11, 0.3);
+      border-radius: calc(var(--radius-lg) - 4px);
+      pointer-events: none;
+    }
+    
+    .app-header::after {
+      display: none;
+    }
+    
+    .app-header h1 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--color-primary-light);
+      margin-bottom: var(--space-xs);
+      position: relative;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.5), 0 0 20px rgba(255, 215, 0, 0.3);
+    }
+    
+    .app-header .subtitle {
+      font-size: 1.1rem;
+      color: var(--color-text-secondary);
+      font-weight: 400;
+      font-style: italic;
+    }
+    
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 0.9rem;
+    }
+    
+    .header-meta span {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      opacity: 0.85;
+    }
+    
+    /* =====================================================
+       CARDS
+       ===================================================== */
+    
+    .card {
+      background: linear-gradient(145deg, rgba(30, 30, 50, 0.9), rgba(20, 20, 40, 0.95));
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      margin-bottom: var(--space-lg);
+      border: 2px solid var(--color-border);
+      box-shadow: var(--shadow-inset-gold), var(--shadow-md);
+      transition: all var(--transition-base);
+      position: relative;
+    }
+    
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 1px solid rgba(184, 134, 11, 0.15);
+      border-radius: calc(var(--radius-lg) - 3px);
+      pointer-events: none;
+    }
+    
+    .card:hover {
+      border-color: var(--color-primary);
+      box-shadow: var(--shadow-inset-gold), var(--shadow-gold);
+    }
+    
+    .card-elevated {
+      background: linear-gradient(145deg, rgba(40, 40, 60, 0.95), rgba(30, 30, 50, 0.98));
+    }
+    
+    .card-accent {
+      border-left: 4px solid var(--color-primary);
+    }
+    
+    /* =====================================================
+       PROGRESS SECTION
+       ===================================================== */
+    
+    .progress-section {
+      background: linear-gradient(145deg, rgba(30, 30, 50, 0.9), rgba(20, 20, 40, 0.95));
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      border: 2px solid var(--color-border);
+      box-shadow: var(--shadow-inset-gold);
+      margin-bottom: var(--space-lg);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--color-border-light);
+    }
+    
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+    
+    .progress-label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--color-text);
+    }
+    
+    .progress-stats {
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+      font-family: var(--font-mono);
+    }
+    
+    /* Question Tracker - Clickable Navigation */
+    .question-tracker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    
+    .question-tracker-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      border: 2px solid var(--color-border);
+      background: rgba(30, 30, 50, 0.8);
+      color: var(--color-text-muted);
+      position: relative;
+    }
+    
+    .question-tracker-item:hover:not(.locked) {
+      border-color: var(--color-primary);
+      background: var(--color-surface-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-gold);
+    }
+    
+    .question-tracker-item.current {
+      border-color: var(--color-primary);
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+      color: var(--color-text-inverse);
+      box-shadow: 0 0 15px var(--color-primary-glow);
+    }
+    
+    .question-tracker-item.correct {
+      border-color: var(--color-success);
+      background: var(--color-success-bg);
+      color: var(--color-success);
+    }
+    
+    .question-tracker-item.correct::after {
+      content: '✓';
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 16px;
+      height: 16px;
+      background: var(--color-success);
+      color: white;
+      border-radius: var(--radius-full);
+      font-size: 0.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .question-tracker-item.incorrect {
+      border-color: var(--color-error);
+      background: var(--color-error-bg);
+      color: var(--color-error);
+    }
+    
+    .question-tracker-item.incorrect::after {
+      content: '!';
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 16px;
+      height: 16px;
+      background: var(--color-error);
+      color: white;
+      border-radius: var(--radius-full);
+      font-size: 0.65rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .question-tracker-item.in-progress {
+      border-color: var(--color-info);
+      background: var(--color-info-bg);
+      color: var(--color-info);
+    }
+    
+    .question-tracker-item.locked {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    
+    .question-tracker-item.locked:hover {
+      transform: none;
+    }
+    
+    .progress-summary {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--color-border-light);
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+    }
+    
+    .progress-summary-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    
+    .progress-summary-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--radius-full);
+    }
+    
+    .progress-summary-dot.correct {
+      background: var(--color-success);
+    }
+    
+    .progress-summary-dot.incorrect {
+      background: var(--color-warning);
+    }
+    
+    .progress-summary-dot.pending {
+      background: var(--color-border);
+    }
+    
+    /* =====================================================
+       QUESTION CARD
+       ===================================================== */
+    
+    .question-card {
+      position: relative;
+    }
+    
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: var(--space-lg);
+    }
+    
+    .question-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    
+    .points-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+      color: var(--color-primary-dark);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .question-text {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--color-text);
+      margin-bottom: var(--space-xl);
+    }
+    
+    /* =====================================================
+       OPTIONS (MCQ & True/False)
+       ===================================================== */
+    
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    
+    .option-button {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: rgba(30, 30, 50, 0.8);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      text-align: left;
+      font-size: 1rem;
+      color: var(--color-text);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .option-button::before {
+      display: none;
+    }
+    
+    .option-button:hover:not(:disabled) {
+      border-color: var(--color-primary);
+      background: var(--color-surface-hover);
+      transform: translateX(5px);
+    }
+    
+    .option-button.selected {
+      border-color: var(--color-primary);
+      background: rgba(184, 134, 11, 0.25);
+    }
+    
+    .option-button.correct {
+      border-color: var(--color-success);
+      background: var(--color-success-bg);
+    }
+    
+    .option-button.incorrect {
+      border-color: var(--color-error);
+      background: var(--color-error-bg);
+    }
+    
+    .option-button:disabled {
+      cursor: default;
+    }
+    
+    .option-letter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: rgba(184, 134, 11, 0.2);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      transition: all var(--transition-base);
+      font-family: var(--font-mono);
+      color: var(--color-primary-light);
+    }
+    
+    .option-button.selected .option-letter {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+      border-color: var(--color-primary);
+      color: var(--color-text-inverse);
+    }
+    
+    .option-button.correct .option-letter {
+      background: var(--color-success);
+      border-color: var(--color-success);
+      color: var(--color-text-inverse);
+    }
+    
+    .option-button.incorrect .option-letter {
+      background: var(--color-error);
+      border-color: var(--color-error);
+      color: var(--color-text-inverse);
+    }
+    
+    .option-text {
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* True/False specific */
+    .tf-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+    
+    .tf-button {
+      justify-content: center;
+      padding: var(--space-lg);
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    
+    .tf-button .option-letter {
+      width: 44px;
+      height: 44px;
+      font-size: 1.25rem;
+    }
+    
+    /* =====================================================
+       FREE TEXT INPUT
+       ===================================================== */
+    
+    .free-text-container {
+      position: relative;
+    }
+    
+    .free-text-input {
+      width: 100%;
+      min-height: 180px;
+      padding: var(--space-lg);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--color-text);
+      background: rgba(30, 30, 50, 0.8);
+      resize: vertical;
+      transition: all var(--transition-base);
+    }
+    
+    .free-text-input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      background: rgba(40, 40, 60, 0.9);
+      box-shadow: 0 0 15px var(--color-primary-glow);
+    }
+    
+    .free-text-input:disabled {
+      background: rgba(20, 20, 40, 0.8);
+      color: var(--color-text-muted);
+      cursor: not-allowed;
+    }
+    
+    .free-text-input::placeholder {
+      color: var(--color-text-muted);
+    }
+    
+    .input-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: var(--space-sm);
+    }
+    
+    .char-count {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      font-family: var(--font-mono);
+    }
+    
+    .paste-warning {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--color-warning-bg);
+      border: 1px solid var(--color-warning-light);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      color: var(--color-warning);
+      animation: shake 0.5s ease;
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    
+    /* =====================================================
+       FEEDBACK BOXES
+       ===================================================== */
+    
+    .feedback-box {
+      margin-top: var(--space-xl);
+      padding: var(--space-lg);
+      border-radius: var(--radius-md);
+      animation: feedbackSlide 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    @keyframes feedbackSlide {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .feedback-correct {
+      background: var(--color-success-bg);
+      border: 1px solid var(--color-success);
+      border-left: 3px solid var(--color-success);
+    }
+    
+    .feedback-correct::before {
+      display: none;
+    }
+    
+    .feedback-incorrect {
+      background: var(--color-error-bg);
+      border: 1px solid var(--color-error);
+      border-left: 3px solid var(--color-error);
+    }
+    
+    .feedback-incorrect::before {
+      display: none;
+    }
+    
+    .feedback-partial {
+      background: var(--color-warning-bg);
+      border: 1px solid var(--color-warning);
+      border-left: 3px solid var(--color-warning);
+    }
+    
+    .feedback-partial::before {
+      display: none;
+    }
+    
+    .feedback-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    
+    .feedback-icon {
+      font-size: 1.5rem;
+    }
+    
+    .feedback-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+    
+    .feedback-score {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: var(--space-xs) var(--space-sm);
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: var(--radius-sm);
+    }
+    
+    .feedback-explanation {
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+    
+    .correct-answer-reveal {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--color-primary);
+      border: 1px solid var(--color-border);
+    }
+    
+    .correct-answer-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-xs);
+    }
+    
+    .correct-answer-text {
+      color: var(--color-text);
+      font-weight: 500;
+    }
+    
+    /* AI Feedback Details */
+    .ai-feedback {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    
+    .ai-feedback-section {
+      margin-bottom: var(--space-md);
+    }
+    
+    .ai-feedback-section:last-child {
+      margin-bottom: 0;
+    }
+    
+    .ai-feedback-label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--space-xs);
+    }
+    
+    .ai-feedback-label.good {
+      color: var(--color-success);
+    }
+    
+    .ai-feedback-label.improve {
+      color: var(--color-error);
+    }
+    
+    .ai-feedback-label.tip {
+      color: var(--color-info);
+    }
+    
+    .ai-feedback-list {
+      list-style: none;
+      padding-left: var(--space-md);
+    }
+    
+    .ai-feedback-list li {
+      position: relative;
+      padding-left: var(--space-md);
+      margin-bottom: var(--space-xs);
+      font-size: 0.95rem;
+      color: var(--color-text-secondary);
+    }
+    
+    .ai-feedback-list li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--color-text-muted);
+    }
+    
+    .ai-feedback-tip {
+      font-style: italic;
+      color: var(--color-text-secondary);
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--color-info);
+    }
+    
+    /* =====================================================
+       SUPPLEMENTARY QUESTION
+       ===================================================== */
+    
+    .supplementary-box {
+      margin-top: var(--space-xl);
+      padding: var(--space-xl);
+      background: linear-gradient(145deg, rgba(30, 40, 60, 0.95), rgba(20, 30, 50, 0.98));
+      border: 2px solid var(--color-info);
+      border-radius: var(--radius-lg);
+      animation: supplementarySlide 0.5s ease;
+      position: relative;
+    }
+    
+    @keyframes supplementarySlide {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .supplementary-box::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: var(--space-xl);
+      right: var(--space-xl);
+      height: 4px;
+      background: linear-gradient(90deg, var(--color-info), #60a5fa, var(--color-info));
+      border-radius: var(--radius-full);
+    }
+    
+    .supplementary-box.complete {
+      opacity: 0.9;
+    }
+    
+    .supplementary-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    
+    .supplementary-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: linear-gradient(135deg, var(--color-info), #2563eb);
+      color: white;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .supplementary-title {
+      font-weight: 600;
+      color: var(--color-info);
+      font-size: 0.9rem;
+    }
+    
+    .supplementary-question {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--color-text);
+      margin-bottom: var(--space-lg);
+      line-height: 1.5;
+    }
+    
+    .saved-answer-display {
+      padding: var(--space-md);
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-sm);
+      margin-bottom: var(--space-md);
+      border: 1px solid var(--color-border);
+    }
+    
+    .saved-answer-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-xs);
+    }
+    
+    .saved-answer-text {
+      color: var(--color-text);
+      font-weight: 500;
+    }
+    
+    .proceed-status {
+      margin-top: var(--space-lg);
+      padding: var(--space-md);
+      border-radius: var(--radius-md);
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+    
+    .proceed-waiting {
+      background: var(--color-warning-bg);
+      color: var(--color-warning);
+      border: 1px solid var(--color-warning-light);
+    }
+    
+    .proceed-ready {
+      background: var(--color-success-bg);
+      color: var(--color-success);
+      border: 1px solid var(--color-success-light);
+    }
+    
+    /* =====================================================
+       RETRY BANNER
+       ===================================================== */
+    
+    .retry-banner {
+      margin-top: var(--space-xl);
+      padding: var(--space-xl);
+      background: linear-gradient(145deg, rgba(40, 20, 20, 0.95), rgba(30, 15, 15, 0.98));
+      border: 2px solid var(--color-error);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      animation: retryPulse 2s ease infinite;
+    }
+    
+    @keyframes retryPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+      50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    }
+    
+    .retry-banner h3 {
+      color: var(--color-error);
+      margin-bottom: var(--space-sm);
+      font-size: 1.25rem;
+    }
+    
+    .retry-banner p {
+      color: var(--color-text-secondary);
+    }
+    
+    /* =====================================================
+       ORDERING QUESTION
+       ===================================================== */
+    
+    .ordering-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    
+    .ordering-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: rgba(30, 30, 50, 0.8);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-md);
+      cursor: grab;
+      transition: all var(--transition-base);
+      user-select: none;
+    }
+    
+    .ordering-item:hover:not(.disabled) {
+      border-color: var(--color-primary);
+      background: var(--color-surface-hover);
+    }
+    
+    .ordering-item.dragging {
+      opacity: 0.5;
+      cursor: grabbing;
+    }
+    
+    .ordering-item.drag-over {
+      border-color: var(--color-primary);
+      background: var(--color-surface-hover);
+      transform: scale(1.02);
+    }
+    
+    .ordering-item.disabled {
+      cursor: default;
+    }
+    
+    .ordering-item.correct-position {
+      border-color: var(--color-success);
+      background: var(--color-success-bg);
+    }
+    
+    .ordering-item.incorrect-position {
+      border-color: var(--color-error);
+      background: var(--color-error-bg);
+    }
+    
+    .ordering-handle {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: var(--space-xs);
+      color: var(--color-text-muted);
+    }
+    
+    .ordering-handle span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 1px;
+    }
+    
+    .ordering-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: var(--color-surface);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      font-size: 0.9rem;
+      font-family: var(--font-mono);
+      flex-shrink: 0;
+    }
+    
+    .ordering-item.correct-position .ordering-number {
+      background: var(--color-success);
+      border-color: var(--color-success);
+      color: white;
+    }
+    
+    .ordering-item.incorrect-position .ordering-number {
+      background: var(--color-error);
+      border-color: var(--color-error);
+      color: white;
+    }
+    
+    .ordering-text {
+      flex: 1;
+    }
+    
+    .ordering-arrows {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    
+    .ordering-arrow-btn {
+      padding: 4px 8px;
+      background: var(--color-bg-alt);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.75rem;
+      line-height: 1;
+      transition: all var(--transition-fast);
+    }
+    
+    .ordering-arrow-btn:hover:not(:disabled) {
+      background: var(--color-primary);
+      color: white;
+      border-color: var(--color-primary);
+    }
+    
+    .ordering-arrow-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    
+    /* =====================================================
+       MATCHING QUESTION
+       ===================================================== */
+    
+    .matching-container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    
+    .matching-columns {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    
+    @media (max-width: 640px) {
+      .matching-columns {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+      
+      .matching-lines {
+        display: none;
+      }
+    }
+    
+    .matching-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    
+    .matching-column-header {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-muted);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--color-border-light);
+      margin-bottom: var(--space-xs);
+    }
+    
+    .matching-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--color-bg);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    
+    .matching-item:hover:not(.disabled):not(.matched) {
+      border-color: var(--color-primary-light);
+      background: var(--color-surface);
+    }
+    
+    .matching-item.selected {
+      border-color: var(--color-primary);
+      background: var(--color-info-bg);
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+    }
+    
+    .matching-item.matched {
+      border-color: var(--color-secondary);
+      background: var(--color-info-bg);
+    }
+    
+    .matching-item.correct {
+      border-color: var(--color-success);
+      background: var(--color-success-bg);
+    }
+    
+    .matching-item.incorrect {
+      border-color: var(--color-error);
+      background: var(--color-error-bg);
+    }
+    
+    .matching-item.disabled {
+      cursor: default;
+    }
+    
+    .matching-letter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: var(--color-surface);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+    
+    .matching-item.selected .matching-letter,
+    .matching-item.matched .matching-letter {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: white;
+    }
+    
+    .matching-item.correct .matching-letter {
+      background: var(--color-success);
+      border-color: var(--color-success);
+    }
+    
+    .matching-item.incorrect .matching-letter {
+      background: var(--color-error);
+      border-color: var(--color-error);
+    }
+    
+    .matching-pair-indicator {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      background: var(--color-accent);
+      color: var(--color-primary-dark);
+      border-radius: var(--radius-sm);
+      margin-left: auto;
+    }
+    
+    .matching-lines {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-muted);
+      font-size: 1.5rem;
+    }
+    
+    .matching-instructions {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      text-align: center;
+      padding: var(--space-sm);
+      background: var(--color-bg-alt);
+      border-radius: var(--radius-sm);
+    }
+    
+    /* =====================================================
+       FILL IN THE BLANKS
+       ===================================================== */
+    
+    .fill-blanks-container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    
+    .fill-blanks-passage {
+      font-size: 1.1rem;
+      line-height: 2.2;
+      padding: var(--space-lg);
+      background: var(--color-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border-light);
+    }
+    
+    .blank-input {
+      display: inline-block;
+      min-width: 120px;
+      padding: var(--space-xs) var(--space-sm);
+      margin: 0 var(--space-xs);
+      border: 2px dashed var(--color-border);
+      border-radius: var(--radius-sm);
+      background: var(--color-surface);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      text-align: center;
+      vertical-align: middle;
+      transition: all var(--transition-fast);
+    }
+    
+    .blank-input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      border-style: solid;
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+    }
+    
+    .blank-input.correct {
+      border-color: var(--color-success);
+      border-style: solid;
+      background: var(--color-success-bg);
+      color: var(--color-success);
+    }
+    
+    .blank-input.incorrect {
+      border-color: var(--color-error);
+      border-style: solid;
+      background: var(--color-error-bg);
+      color: var(--color-error);
+    }
+    
+    .blank-input:disabled {
+      cursor: default;
+    }
+    
+    .word-bank {
+      padding: var(--space-lg);
+      background: var(--color-bg-alt);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border-light);
+    }
+    
+    .word-bank-header {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-md);
+    }
+    
+    .word-bank-words {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    
+    .word-bank-word {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--color-surface);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-full);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    
+    .word-bank-word:hover:not(.used):not(.disabled) {
+      border-color: var(--color-primary);
+      background: var(--color-info-bg);
+    }
+    
+    .word-bank-word.used {
+      opacity: 0.4;
+      text-decoration: line-through;
+      cursor: default;
+    }
+    
+    .word-bank-word.selected {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: white;
+    }
+    
+    .word-bank-word.disabled {
+      cursor: default;
+    }
+    
+    /* =====================================================
+       CATEGORISATION QUESTION
+       ===================================================== */
+    
+    .categorise-container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    
+    .categorise-items-pool {
+      padding: var(--space-lg);
+      background: var(--color-bg-alt);
+      border-radius: var(--radius-md);
+      border: 2px dashed var(--color-border);
+      min-height: 60px;
+    }
+    
+    .categorise-items-pool.empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-muted);
+      font-style: italic;
+    }
+    
+    .categorise-pool-header {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-md);
+    }
+    
+    .categorise-pool-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    
+    .categorise-item {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--color-surface);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-md);
+      cursor: grab;
+      transition: all var(--transition-fast);
+      user-select: none;
+    }
+    
+    .categorise-item:hover:not(.disabled) {
+      border-color: var(--color-primary-light);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .categorise-item.dragging {
+      opacity: 0.5;
+      cursor: grabbing;
+    }
+    
+    .categorise-item.correct {
+      border-color: var(--color-success);
+      background: var(--color-success-bg);
+    }
+    
+    .categorise-item.incorrect {
+      border-color: var(--color-error);
+      background: var(--color-error-bg);
+    }
+    
+    .categorise-item.disabled {
+      cursor: default;
+    }
+    
+    .categorise-categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-md);
+    }
+    
+    .categorise-category {
+      padding: var(--space-md);
+      background: var(--color-bg);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-md);
+      min-height: 120px;
+      transition: all var(--transition-fast);
+    }
+    
+    .categorise-category.drag-over {
+      border-color: var(--color-primary);
+      background: var(--color-info-bg);
+    }
+    
+    .categorise-category-header {
+      font-weight: 600;
+      color: var(--color-text);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      border-bottom: 2px solid var(--color-border-light);
+    }
+    
+    .categorise-category-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      min-height: 40px;
+    }
+    
+    .categorise-category-empty {
+      color: var(--color-text-muted);
+      font-size: 0.85rem;
+      font-style: italic;
+      padding: var(--space-sm);
+    }
+    
+    /* =====================================================
+       MULTIPLE RESPONSE QUESTION
+       ===================================================== */
+    
+    .multiple-response-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    
+    .multiple-response-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--color-bg);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    
+    .multiple-response-item:hover:not(.disabled) {
+      border-color: var(--color-primary-light);
+      background: var(--color-surface);
+    }
+    
+    .multiple-response-item.selected {
+      border-color: var(--color-primary);
+      background: var(--color-info-bg);
+    }
+    
+    .multiple-response-item.correct {
+      border-color: var(--color-success);
+      background: var(--color-success-bg);
+    }
+    
+    .multiple-response-item.incorrect {
+      border-color: var(--color-error);
+      background: var(--color-error-bg);
+    }
+    
+    .multiple-response-item.missed {
+      border-color: var(--color-warning);
+      background: var(--color-warning-bg);
+    }
+    
+    .multiple-response-item.disabled {
+      cursor: default;
+    }
+    
+    .multiple-response-checkbox {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      background: var(--color-surface);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+      transition: all var(--transition-fast);
+    }
+    
+    .multiple-response-item.selected .multiple-response-checkbox {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: white;
+    }
+    
+    .multiple-response-item.correct .multiple-response-checkbox {
+      background: var(--color-success);
+      border-color: var(--color-success);
+      color: white;
+    }
+    
+    .multiple-response-item.incorrect .multiple-response-checkbox {
+      background: var(--color-error);
+      border-color: var(--color-error);
+      color: white;
+    }
+    
+    .multiple-response-item.missed .multiple-response-checkbox {
+      background: var(--color-warning);
+      border-color: var(--color-warning);
+      color: white;
+    }
+    
+    .multiple-response-hint {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      font-style: italic;
+      margin-top: var(--space-sm);
+    }
+    
+    /* =====================================================
+       CLOZE DROPDOWN QUESTION
+       ===================================================== */
+    
+    .cloze-passage {
+      font-size: 1.1rem;
+      line-height: 2.4;
+      padding: var(--space-lg);
+      background: var(--color-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border-light);
+    }
+    
+    .cloze-dropdown {
+      display: inline-block;
+      padding: var(--space-xs) var(--space-md);
+      padding-right: var(--space-xl);
+      margin: 0 var(--space-xs);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      background: var(--color-surface);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235c5347' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      min-width: 140px;
+      transition: all var(--transition-fast);
+    }
+    
+    .cloze-dropdown:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+    }
+    
+    .cloze-dropdown.correct {
+      border-color: var(--color-success);
+      background-color: var(--color-success-bg);
+      color: var(--color-success);
+    }
+    
+    .cloze-dropdown.incorrect {
+      border-color: var(--color-error);
+      background-color: var(--color-error-bg);
+      color: var(--color-error);
+    }
+    
+    .cloze-dropdown:disabled {
+      cursor: default;
+      opacity: 0.9;
+    }
+
+    /* =====================================================
+       BUTTONS
+       ===================================================== */
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-xl);
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .btn::before {
+      display: none;
+    }
+    
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #b8860b 0%, #daa520 50%, #b8860b 100%);
+      color: var(--color-text-inverse);
+    }
+    
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-gold-strong);
+    }
+    
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    
+    .btn-secondary {
+      background: rgba(30, 30, 50, 0.8);
+      color: var(--color-text);
+      border: 2px solid var(--color-border);
+    }
+    
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--color-primary);
+      background: var(--color-surface-hover);
+    }
+    
+    .btn-success {
+      background: linear-gradient(135deg, var(--color-success), #34d399);
+      color: white;
+      box-shadow: var(--shadow-md);
+    }
+    
+    .btn-success:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .btn-large {
+      padding: var(--space-lg) var(--space-2xl);
+      font-size: 1.1rem;
+    }
+    
+    .btn-icon {
+      padding: var(--space-sm);
+      border-radius: var(--radius-md);
+    }
+    
+    /* =====================================================
+       NAVIGATION
+       ===================================================== */
+    
+    .question-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: var(--space-xl);
+      padding-top: var(--space-xl);
+      border-top: 1px solid var(--color-border-light);
+    }
+    
+    /* =====================================================
+       LOGIN SCREEN
+       ===================================================== */
+    
+    .login-container {
+      max-width: 440px;
+      margin: var(--space-3xl) auto;
+    }
+    
+    .login-card {
+      text-align: center;
+      padding: var(--space-2xl);
+    }
+    
+    .login-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto var(--space-lg);
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      border-radius: var(--radius-xl);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .login-card h2 {
+      font-size: 1.75rem;
+      margin-bottom: var(--space-xs);
+      color: var(--color-primary);
+    }
+    
+    .login-card .login-subtitle {
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-xl);
+    }
+    
+    .login-form {
+      text-align: left;
+    }
+    
+    .form-group {
+      margin-bottom: var(--space-lg);
+    }
+    
+    .form-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: var(--space-sm);
+      color: var(--color-text);
+    }
+    
+    .form-input {
+      width: 100%;
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-bg);
+      color: var(--color-text);
+      transition: all var(--transition-fast);
+    }
+    
+    .form-input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      background: var(--color-surface);
+      box-shadow: 0 0 0 4px rgba(30, 58, 95, 0.1);
+    }
+    
+    .form-input::placeholder {
+      color: var(--color-text-muted);
+    }
+    
+    .error-message {
+      padding: var(--space-md);
+      background: var(--color-error-bg);
+      border: 1px solid var(--color-error-light);
+      border-radius: var(--radius-md);
+      color: var(--color-error);
+      font-size: 0.9rem;
+      margin-bottom: var(--space-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    
+    .login-divider {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+      color: var(--color-text-muted);
+      font-size: 0.85rem;
+    }
+    
+    .login-divider::before,
+    .login-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--color-border);
+    }
+    
+    /* =====================================================
+       REVIEW SCREEN
+       ===================================================== */
+    
+    .review-header {
+      margin-bottom: var(--space-xl);
+    }
+    
+    .review-header h2 {
+      margin-bottom: var(--space-sm);
+    }
+    
+    .review-list {
+      margin-bottom: var(--space-xl);
+    }
+    
+    .review-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--color-bg);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-sm);
+      transition: all var(--transition-fast);
+      cursor: pointer;
+    }
+    
+    .review-item:hover {
+      background: var(--color-bg-alt);
+      transform: translateX(4px);
+    }
+    
+    .review-status {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    
+    .review-status.correct {
+      background: var(--color-success-bg);
+    }
+    
+    .review-status.incorrect {
+      background: var(--color-error-bg);
+    }
+    
+    .review-status.partial {
+      background: var(--color-warning-bg);
+    }
+    
+    .review-content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .review-question {
+      font-weight: 500;
+      color: var(--color-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: var(--space-xs);
+    }
+    
+    .review-score {
+      font-size: 0.85rem;
+      font-family: var(--font-mono);
+      color: var(--color-text-muted);
+    }
+    
+    .review-actions {
+      display: flex;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    
+    .review-actions .btn {
+      flex: 1;
+    }
+    
+    /* =====================================================
+       SUBMISSION FORM
+       ===================================================== */
+    
+    .submission-container {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    
+    .score-display {
+      text-align: center;
+      padding: var(--space-2xl);
+      background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+      border-radius: var(--radius-xl);
+      color: var(--color-text-inverse);
+      margin-bottom: var(--space-xl);
+      box-shadow: var(--shadow-xl);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .score-display::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -30%;
+      width: 80%;
+      height: 200%;
+      background: radial-gradient(ellipse, rgba(255,255,255,0.1) 0%, transparent 70%);
+    }
+    
+    .score-display.pass {
+      background: linear-gradient(135deg, var(--color-success), #059669);
+    }
+    
+    .score-display.fail {
+      background: linear-gradient(135deg, var(--color-error), #b91c1c);
+    }
+    
+    .score-value {
+      font-family: var(--font-display);
+      font-size: 5rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: var(--space-sm);
+      position: relative;
+    }
+    
+    .score-label {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    
+    .score-status {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: rgba(255,255,255,0.2);
+      border-radius: var(--radius-full);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      background: var(--color-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border-light);
+      margin-bottom: var(--space-lg);
+    }
+    
+    .checkbox-group input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--color-primary);
+    }
+    
+    .checkbox-group label {
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+      cursor: pointer;
+    }
+    
+    .form-buttons {
+      display: flex;
+      gap: var(--space-md);
+    }
+    
+    .form-buttons .btn {
+      flex: 1;
+    }
+    
+    /* =====================================================
+       SUCCESS SCREEN
+       ===================================================== */
+    
+    .success-container {
+      text-align: center;
+      padding: var(--space-3xl) var(--space-xl);
+    }
+    
+    .success-icon {
+      font-size: 5rem;
+      margin-bottom: var(--space-lg);
+      animation: successBounce 0.6s ease;
+    }
+    
+    @keyframes successBounce {
+      0% { transform: scale(0); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    
+    .success-container h2 {
+      font-size: 1.75rem;
+      color: var(--color-success);
+      margin-bottom: var(--space-md);
+    }
+    
+    .success-container p {
+      font-size: 1rem;
+      margin-bottom: var(--space-sm);
+      color: var(--color-text-secondary);
+    }
+    
+    .success-score {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding: var(--space-md) var(--space-xl);
+      background: var(--color-success-bg);
+      border: 1px solid var(--color-success);
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--color-success);
+    }
+    
+    .success-details {
+      margin-top: var(--space-xl);
+      padding: var(--space-lg);
+      background: var(--color-bg-alt);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+    
+    /* =====================================================
+       TEACHER DASHBOARD
+       ===================================================== */
+    
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-lg);
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    
+    .dashboard-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    
+    .dashboard-title h1 {
+      font-size: 1.75rem;
+      color: var(--color-primary);
+    }
+    
+    .dashboard-actions {
+      display: flex;
+      gap: var(--space-sm);
+    }
+    
+    .dashboard-meta {
+      color: var(--color-text-muted);
+      font-size: 0.9rem;
+      margin-bottom: var(--space-xl);
+    }
+    
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      margin-bottom: var(--space-xl);
+    }
+    
+    @media (max-width: 900px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .dashboard-section h3 {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 1rem;
+      margin-bottom: var(--space-lg);
+    }
+    
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 var(--space-sm);
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+    
+    .submission-list {
+      max-height: 450px;
+      overflow-y: auto;
+      padding-right: var(--space-sm);
+    }
+    
+    .submission-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    .submission-list::-webkit-scrollbar-track {
+      background: var(--color-bg);
+      border-radius: var(--radius-full);
+    }
+    
+    .submission-list::-webkit-scrollbar-thumb {
+      background: var(--color-border);
+      border-radius: var(--radius-full);
+    }
+    
+    .submission-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--color-bg);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-sm);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      border: 2px solid transparent;
+    }
+    
+    .submission-item:hover {
+      background: var(--color-bg-alt);
+      transform: translateX(4px);
+    }
+    
+    .submission-item.selected {
+      background: var(--color-info-bg);
+      border-color: var(--color-primary);
+    }
+    
+    .submission-checkbox {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      accent-color: var(--color-primary);
+    }
+    
+    .submission-info {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .submission-name {
+      font-weight: 600;
+      color: var(--color-text);
+      margin-bottom: 2px;
+    }
+    
+    .submission-meta {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+    
+    .submission-score {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    
+    .submission-score.pass {
+      color: var(--color-success);
+    }
+    
+    .submission-score.fail {
+      color: var(--color-error);
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: var(--space-2xl);
+      color: var(--color-text-muted);
+    }
+    
+    .empty-state-icon {
+      font-size: 3rem;
+      margin-bottom: var(--space-md);
+      opacity: 0.5;
+    }
+    
+    /* In Progress Items */
+    .progress-item {
+      padding: var(--space-md) var(--space-lg);
+      background: var(--color-warning-bg);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-sm);
+      border-left: 4px solid var(--color-warning);
+    }
+    
+    .progress-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-sm);
+    }
+    
+    .progress-item-name {
+      font-weight: 600;
+      color: var(--color-text);
+    }
+    
+    .progress-item-percent {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--color-warning);
+    }
+    
+    .progress-item-time {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-sm);
+    }
+    
+    .progress-item-bar {
+      height: 6px;
+      background: rgba(0,0,0,0.1);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+    
+    .progress-item-fill {
+      height: 100%;
+      background: var(--color-warning);
+      border-radius: var(--radius-full);
+      transition: width var(--transition-base);
+    }
+    
+    /* AI Overview Button */
+    .ai-overview-btn {
+      width: 100%;
+      margin-top: var(--space-lg);
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+    }
+    
+    .ai-overview-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    }
+    
+    /* AI Overview Panel */
+    .ai-overview-panel {
+      background: linear-gradient(145deg, rgba(30, 40, 60, 0.95), rgba(20, 30, 50, 0.98));
+      border: 2px solid var(--color-info);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl);
+      margin-top: var(--space-xl);
+      position: relative;
+    }
+    
+    .ai-overview-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: var(--space-xl);
+      right: var(--space-xl);
+      height: 4px;
+      background: linear-gradient(90deg, var(--color-info), #60a5fa, var(--color-info));
+      border-radius: var(--radius-full);
+    }
+    
+    .ai-overview-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    
+    .ai-overview-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--color-info), #2563eb);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    
+    .ai-overview-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--color-info);
+    }
+    
+    .ai-overview-subtitle {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+    }
+    
+    .ai-overview-summary {
+      padding: var(--space-lg);
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-xl);
+      line-height: 1.7;
+      color: var(--color-text-secondary);
+      border: 1px solid var(--color-border);
+    }
+    
+    .ai-overview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    
+    @media (max-width: 700px) {
+      .ai-overview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .ai-overview-section {
+      margin-bottom: var(--space-lg);
+    }
+    
+    .ai-overview-section:last-child {
+      margin-bottom: 0;
+    }
+    
+    .ai-overview-section h4 {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.9rem;
+      color: var(--color-text);
+      margin-bottom: var(--space-md);
+      font-weight: 600;
+    }
+    
+    .ai-overview-section ul {
+      list-style: none;
+    }
+    
+    .ai-overview-section li {
+      padding: var(--space-sm) var(--space-md);
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-sm);
+      margin-bottom: var(--space-xs);
+      font-size: 0.95rem;
+      color: var(--color-text-secondary);
+      border: 1px solid var(--color-border-light);
+    }
+    
+    .ai-overview-quote {
+      padding: var(--space-md);
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-sm);
+      font-style: italic;
+      color: var(--color-text-secondary);
+      border-left: 3px solid var(--color-info);
+      border: 1px solid var(--color-border);
+    }
+    
+    /* Detail Panel */
+    .detail-panel {
+      margin-top: var(--space-xl);
+    }
+    
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--color-border-light);
+      margin-bottom: var(--space-lg);
+    }
+    
+    .detail-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: var(--space-xs);
+    }
+    
+    .detail-meta {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+    
+    .detail-score {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+    
+    .detail-score.pass {
+      color: var(--color-success);
+    }
+    
+    .detail-score.fail {
+      color: var(--color-error);
+    }
+    
+    .student-comments {
+      padding: var(--space-lg);
+      background: var(--color-bg);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-lg);
+      border-left: 3px solid var(--color-accent);
+    }
+    
+    .student-comments-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-sm);
+    }
+    
+    .answer-detail {
+      padding: var(--space-lg);
+      background: var(--color-bg);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-md);
+    }
+    
+    .answer-question-text {
+      font-weight: 600;
+      color: var(--color-text);
+      margin-bottom: var(--space-md);
+    }
+    
+    .answer-response {
+      padding: var(--space-md);
+      background: var(--color-surface);
+      border-radius: var(--radius-sm);
+      margin-bottom: var(--space-md);
+      border: 1px solid var(--color-border-light);
+    }
+    
+    .answer-response-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-xs);
+    }
+    
+    .answer-ai-feedback {
+      padding: var(--space-md);
+      background: var(--color-info-bg);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+    }
+    
+    .answer-ai-score {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      margin-bottom: var(--space-sm);
+    }
+    
+    /* =====================================================
+       LOADING STATES
+       ===================================================== */
+    
+    .loading-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-3xl);
+      gap: var(--space-lg);
+    }
+    
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--color-border);
+      border-top-color: var(--color-primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    .spinner-small {
+      width: 20px;
+      height: 20px;
+      border-width: 2px;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    .loading-text {
+      color: var(--color-text-muted);
+      font-size: 0.95rem;
+    }
+    
+    .grading-indicator {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--color-info-bg);
+      border-radius: var(--radius-md);
+      margin-top: var(--space-lg);
+      border: 1px solid var(--color-info-light);
+    }
+    
+    .grading-indicator .spinner {
+      width: 24px;
+      height: 24px;
+      border-width: 2px;
+      border-top-color: var(--color-info);
+    }
+    
+    .grading-text {
+      color: var(--color-info);
+      font-weight: 500;
+    }
+    
+    /* =====================================================
+       INSTRUCTIONS BOX
+       ===================================================== */
+    
+    .instructions-box {
+      background: var(--color-info-bg);
+      border: 1px solid var(--color-info-light);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      gap: var(--space-md);
+    }
+    
+    .instructions-icon {
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    
+    .instructions-text {
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+    
+    /* =====================================================
+       RESPONSIVE
+       ===================================================== */
+    
+    @media (max-width: 640px) {
+      .app-container {
+        padding: var(--space-md);
+      }
+      
+      .app-header {
+        padding: var(--space-lg);
+      }
+      
+      .app-header h1 {
+        font-size: 1.5rem;
+      }
+      
+      .card {
+        padding: var(--space-lg);
+      }
+      
+      .question-text {
+        font-size: 1.1rem;
+      }
+      
+      .tf-options {
+        grid-template-columns: 1fr;
+      }
+      
+      .form-buttons {
+        flex-direction: column;
+      }
+      
+      .dashboard-actions {
+        width: 100%;
+        justify-content: stretch;
+      }
+      
+      .dashboard-actions .btn {
+        flex: 1;
+      }
+      
+      .question-nav {
+        flex-direction: column;
+        gap: var(--space-md);
+      }
+      
+      .question-nav .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  
+  <script type="text/babel">
+    // =====================================================
+    // HOMEWORK TEMPLATE v5.0 - PREMIUM EDITION
+    // Full-featured React Application
+    // =====================================================
+    
+    const { useState, useEffect, useCallback, useRef } = React;
+    
+    // =====================================================
+    // CONFIGURATION
+    // =====================================================
+    
+    const CONFIG = {
+      PASS_THRESHOLD: 70,
+      MAX_ATTEMPTS: 3,
+      MAX_SUPPLEMENTARY_ATTEMPTS: 2,
+      TEACHER_PASSWORD: 'teacher123',
+      LOCAL_STORAGE_KEY: 'homework_app_v5',
+      AUTO_SAVE_INTERVAL: 30000,
+      DASHBOARD_REFRESH_INTERVAL: 15000,
+      PROCEED_DELAY: 3000,
+      ...(window.HOMEWORK_CONFIG || {})
+    };
+    
+    const THEME = window.THEME_CONFIG || {};
+    const TASKS = CONFIG.questions || [];
+    
+    // Apply custom theme colors
+    if (THEME.colors) {
+      const root = document.documentElement;
+      const colorMap = {
+        primary: '--color-primary',
+        secondary: '--color-secondary',
+        accent: '--color-accent',
+        background: '--color-bg',
+        surface: '--color-surface',
+        text: '--color-text',
+        success: '--color-success',
+        error: '--color-error',
+        warning: '--color-warning'
+      };
+      Object.entries(THEME.colors).forEach(([key, value]) => {
+        if (colorMap[key]) {
+          root.style.setProperty(colorMap[key], value);
+        }
+      });
+    }
+    
+    // Apply custom fonts
+    if (THEME.fonts) {
+      const root = document.documentElement;
+      if (THEME.fonts.heading) root.style.setProperty('--font-display', THEME.fonts.heading);
+      if (THEME.fonts.body) root.style.setProperty('--font-body', THEME.fonts.body);
+    }
+    
+    // =====================================================
+    // UTILITY FUNCTIONS
+    // =====================================================
+    
+    const shuffleArray = (array) => {
+      const shuffled = [...array];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      return shuffled;
+    };
+    
+    const formatDateTime = (dateString) => {
+      const date = new Date(dateString);
+      return date.toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    };
+    
+    const getTimeAgo = (dateString) => {
+      const now = new Date();
+      const then = new Date(dateString);
+      const diffMs = now - then;
+      const diffMins = Math.floor(diffMs / 60000);
+      
+      if (diffMins < 1) return 'Just now';
+      if (diffMins < 60) return `${diffMins}m ago`;
+      if (diffMins < 1440) return `${Math.floor(diffMins / 60)}h ago`;
+      return `${Math.floor(diffMins / 1440)}d ago`;
+    };
+    
+    const calculateScore = (questionStates, tasks) => {
+      let earnedPoints = 0;
+      let totalPoints = 0;
+      
+      tasks.forEach(task => {
+        totalPoints += task.points;
+        const state = questionStates[task.id];
+        
+        if (state?.isCorrect) {
+          earnedPoints += task.points;
+        } else if (state?.aiGrading?.score !== undefined) {
+          earnedPoints += Math.round((state.aiGrading.score / 100) * task.points);
+        }
+      });
+      
+      return {
+        earned: earnedPoints,
+        total: totalPoints,
+        percentage: totalPoints > 0 ? Math.round((earnedPoints / totalPoints) * 100) : 0
+      };
+    };
+    
+    // =====================================================
+    // API FUNCTIONS
+    // =====================================================
+    
+    const saveProgressToServer = async (studentName, questionStates, currentQuestion, answers) => {
+      if (!studentName) return;
+      
+      const completedCount = Object.values(questionStates).filter(s => s.complete).length;
+      const percentComplete = Math.round((completedCount / TASKS.length) * 100);
+      
+      const progressData = {
+        studentName,
+        percentComplete,
+        currentQuestion,
+        totalQuestions: TASKS.length,
+        questionStates,
+        answers,
+        lastUpdate: new Date().toISOString()
+      };
+      
+      // Save to localStorage as backup
+      try {
+        const key = `${CONFIG.LOCAL_STORAGE_KEY}_progress_${studentName}`;
+        localStorage.setItem(key, JSON.stringify(progressData));
+      } catch (e) {
+        console.warn('localStorage save failed:', e);
+      }
+      
+      // Save to server
+      try {
+        await fetch('/.netlify/functions/save-progress', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(progressData)
+        });
+      } catch (e) {
+        console.warn('Server progress save failed:', e);
+      }
+    };
+    
+    const loadProgressFromStorage = (studentName) => {
+      try {
+        const key = `${CONFIG.LOCAL_STORAGE_KEY}_progress_${studentName}`;
+        const stored = localStorage.getItem(key);
+        if (stored) {
+          return JSON.parse(stored);
+        }
+      } catch (e) {
+        console.warn('Failed to load progress:', e);
+      }
+      return null;
+    };
+    
+    const gradeTextAnswer = async (question, studentAnswer, correctAnswer) => {
+      try {
+        const response = await fetch('/.netlify/functions/grade-text-answer', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            question,
+            studentAnswer,
+            correctAnswer
+          })
+        });
+        
+        if (response.ok) {
+          return await response.json();
+        }
+      } catch (e) {
+        console.error('Grading error:', e);
+      }
+      
+      return {
+        score: 0,
+        isCorrect: false,
+        feedback: 'Unable to grade your response. Please try again.',
+        goodPoints: [],
+        missedPoints: [],
+        improvements: ''
+      };
+    };
+    
+    // =====================================================
+    // QUESTION COMPONENTS
+    // =====================================================
+    
+    function MultipleChoiceQuestion({ task, answer, setAnswer, submitted, showCorrect }) {
+      const [shuffledOptions, setShuffledOptions] = useState([]);
+      const [lastTaskId, setLastTaskId] = useState(null);
+      
+      useEffect(() => {
+        if (task.id !== lastTaskId) {
+          const indexed = task.options.map((text, originalIndex) => ({
+            text,
+            originalIndex
+          }));
+          setShuffledOptions(shuffleArray(indexed));
+          setLastTaskId(task.id);
+        }
+      }, [task.id, task.options, lastTaskId]);
+      
+      if (shuffledOptions.length === 0) return null;
+      
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+      
+      const handleSelect = (originalIndex) => {
+        if (!submitted) {
+          setAnswer({ selected: originalIndex });
+        }
+      };
+      
+      return (
+        <div className="options-list">
+          {shuffledOptions.map((option, displayIndex) => {
+            const isSelected = answer?.selected === option.originalIndex;
+            const isCorrectAnswer = option.originalIndex === task.correctAnswer;
+            
+            let className = 'option-button';
+            if (isSelected) className += ' selected';
+            if (submitted) {
+              className += ' disabled';
+              if (showCorrect) {
+                if (isCorrectAnswer) className += ' correct';
+                else if (isSelected && !isCorrectAnswer) className += ' incorrect';
+              }
+            }
+            
+            return (
+              <button
+                key={displayIndex}
+                className={className}
+                onClick={() => handleSelect(option.originalIndex)}
+                disabled={submitted}
+                type="button"
+              >
+                <span className="option-letter">{letters[displayIndex]}</span>
+                <span className="option-text">{option.text}</span>
+              </button>
+            );
+          })}
+        </div>
+      );
+    }
+    
+    function TrueFalseQuestion({ task, answer, setAnswer, submitted, showCorrect }) {
+      const handleSelect = (value) => {
+        if (!submitted) {
+          setAnswer({ selected: value });
+        }
+      };
+      
+      const getClassName = (value) => {
+        let className = 'option-button tf-button';
+        const isSelected = answer?.selected === value;
+        const isCorrect = value === task.correctAnswer;
+        
+        if (isSelected) className += ' selected';
+        if (submitted) {
+          className += ' disabled';
+          if (showCorrect) {
+            if (isCorrect) className += ' correct';
+            else if (isSelected && !isCorrect) className += ' incorrect';
+          }
+        }
+        
+        return className;
+      };
+      
+      return (
+        <div className="tf-options">
+          <button
+            className={getClassName(true)}
+            onClick={() => handleSelect(true)}
+            disabled={submitted}
+            type="button"
+          >
+            <span className="option-letter">✓</span>
+            <span className="option-text">True</span>
+          </button>
+          <button
+            className={getClassName(false)}
+            onClick={() => handleSelect(false)}
+            disabled={submitted}
+            type="button"
+          >
+            <span className="option-letter">✗</span>
+            <span className="option-text">False</span>
+          </button>
+        </div>
+      );
+    }
+    
+    function FreeTextQuestion({ task, answer, setAnswer, submitted }) {
+      const [pasteAttempted, setPasteAttempted] = useState(false);
+      const textareaRef = useRef(null);
+      
+      const handlePaste = (e) => {
+        e.preventDefault();
+        setPasteAttempted(true);
+        setTimeout(() => setPasteAttempted(false), 4000);
+      };
+      
+      const handleKeyDown = (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'v') {
+          e.preventDefault();
+          setPasteAttempted(true);
+          setTimeout(() => setPasteAttempted(false), 4000);
+        }
+      };
+      
+      const handleDrop = (e) => {
+        e.preventDefault();
+        setPasteAttempted(true);
+        setTimeout(() => setPasteAttempted(false), 4000);
+      };
+      
+      const text = answer?.text || '';
+      const minLength = 10;
+      
+      return (
+        <div className="free-text-container">
+          <textarea
+            ref={textareaRef}
+            className="free-text-input"
+            value={text}
+            onChange={(e) => setAnswer({ text: e.target.value })}
+            onPaste={handlePaste}
+            onKeyDown={handleKeyDown}
+            onDrop={handleDrop}
+            placeholder="Type your answer here... (minimum 10 characters)"
+            disabled={submitted}
+          />
+          <div className="input-footer">
+            {pasteAttempted && (
+              <div className="paste-warning">
+                <span>⚠️</span>
+                <span>Pasting is disabled. Please type your own answer to demonstrate understanding.</span>
+              </div>
+            )}
+            <div className="char-count" style={{ marginLeft: 'auto' }}>
+              {text.length} characters {text.length < minLength && !submitted && `(${minLength - text.length} more needed)`}
+            </div>
+          </div>
+        </div>
+      );
+    }
+    
+    // =====================================================
+    // ORDERING QUESTION COMPONENT
+    // =====================================================
+    
+    function OrderingQuestion({ task, answer, setAnswer, submitted, showCorrect }) {
+      const [items, setItems] = useState([]);
+      const [draggedIndex, setDraggedIndex] = useState(null);
+      const [dragOverIndex, setDragOverIndex] = useState(null);
+      const [lastTaskId, setLastTaskId] = useState(null);
+      
+      useEffect(() => {
+        if (task.id !== lastTaskId) {
+          // Initialize with shuffled order
+          const indexed = task.items.map((text, originalIndex) => ({
+            text,
+            originalIndex
+          }));
+          const shuffled = shuffleArray(indexed);
+          setItems(shuffled);
+          setAnswer({ order: shuffled.map(item => item.originalIndex) });
+          setLastTaskId(task.id);
+        }
+      }, [task.id, task.items, lastTaskId]);
+      
+      // Sync items with answer if answer changes externally
+      useEffect(() => {
+        if (answer?.order && items.length > 0) {
+          const newItems = answer.order.map(origIdx => 
+            items.find(item => item.originalIndex === origIdx) || 
+            { text: task.items[origIdx], originalIndex: origIdx }
+          );
+          if (JSON.stringify(newItems.map(i => i.originalIndex)) !== JSON.stringify(items.map(i => i.originalIndex))) {
+            setItems(newItems);
+          }
+        }
+      }, [answer]);
+      
+      const handleDragStart = (e, index) => {
+        if (submitted) return;
+        setDraggedIndex(index);
+        e.dataTransfer.effectAllowed = 'move';
+      };
+      
+      const handleDragOver = (e, index) => {
+        e.preventDefault();
+        if (submitted || draggedIndex === null) return;
+        setDragOverIndex(index);
+      };
+      
+      const handleDragLeave = () => {
+        setDragOverIndex(null);
+      };
+      
+      const handleDrop = (e, dropIndex) => {
+        e.preventDefault();
+        if (submitted || draggedIndex === null) return;
+        
+        const newItems = [...items];
+        const [draggedItem] = newItems.splice(draggedIndex, 1);
+        newItems.splice(dropIndex, 0, draggedItem);
+        
+        setItems(newItems);
+        setAnswer({ order: newItems.map(item => item.originalIndex) });
+        setDraggedIndex(null);
+        setDragOverIndex(null);
+      };
+      
+      const handleDragEnd = () => {
+        setDraggedIndex(null);
+        setDragOverIndex(null);
+      };
+      
+      const moveItem = (fromIndex, direction) => {
+        if (submitted) return;
+        const toIndex = fromIndex + direction;
+        if (toIndex < 0 || toIndex >= items.length) return;
+        
+        const newItems = [...items];
+        [newItems[fromIndex], newItems[toIndex]] = [newItems[toIndex], newItems[fromIndex]];
+        
+        setItems(newItems);
+        setAnswer({ order: newItems.map(item => item.originalIndex) });
+      };
+      
+      const isCorrectPosition = (item, index) => {
+        return task.correctOrder[index] === item.originalIndex;
+      };
+      
+      if (items.length === 0) return null;
+      
+      return (
+        <div className="ordering-list">
+          {items.map((item, index) => {
+            let className = 'ordering-item';
+            if (draggedIndex === index) className += ' dragging';
+            if (dragOverIndex === index && draggedIndex !== index) className += ' drag-over';
+            if (submitted) {
+              className += ' disabled';
+              if (showCorrect) {
+                className += isCorrectPosition(item, index) ? ' correct-position' : ' incorrect-position';
+              }
+            }
+            
+            return (
+              <div
+                key={item.originalIndex}
+                className={className}
+                draggable={!submitted}
+                onDragStart={(e) => handleDragStart(e, index)}
+                onDragOver={(e) => handleDragOver(e, index)}
+                onDragLeave={handleDragLeave}
+                onDrop={(e) => handleDrop(e, index)}
+                onDragEnd={handleDragEnd}
+              >
+                <div className="ordering-handle">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <div className="ordering-number">{index + 1}</div>
+                <div className="ordering-text">{item.text}</div>
+                {!submitted && (
+                  <div className="ordering-arrows">
+                    <button
+                      className="ordering-arrow-btn"
+                      onClick={() => moveItem(index, -1)}
+                      disabled={index === 0}
+                      type="button"
+                    >
+                      ▲
+                    </button>
+                    <button
+                      className="ordering-arrow-btn"
+                      onClick={() => moveItem(index, 1)}
+                      disabled={index === items.length - 1}
+                      type="button"
+                    >
+                      ▼
+                    </button>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      );
+    }
+    
+    // =====================================================
+    // MATCHING QUESTION COMPONENT
+    // =====================================================
+    
+    function MatchingQuestion({ task, answer, setAnswer, submitted, showCorrect }) {
+      const [selectedLeft, setSelectedLeft] = useState(null);
+      const [pairs, setPairs] = useState({});
+      const [lastTaskId, setLastTaskId] = useState(null);
+      
+      const leftLetters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+      const rightNumbers = ['1', '2', '3', '4', '5', '6', '7', '8'];
+      
+      useEffect(() => {
+        if (task.id !== lastTaskId) {
+          setPairs(answer?.pairs || {});
+          setSelectedLeft(null);
+          setLastTaskId(task.id);
+        }
+      }, [task.id, lastTaskId]);
+      
+      useEffect(() => {
+        if (answer?.pairs) {
+          setPairs(answer.pairs);
+        }
+      }, [answer]);
+      
+      const handleLeftClick = (leftIndex) => {
+        if (submitted) return;
+        
+        if (selectedLeft === leftIndex) {
+          setSelectedLeft(null);
+        } else {
+          setSelectedLeft(leftIndex);
+        }
+      };
+      
+      const handleRightClick = (rightIndex) => {
+        if (submitted) return;
+        
+        if (selectedLeft !== null) {
+          // Remove any existing pair for this left item
+          const newPairs = { ...pairs };
+          
+          // Also remove if this right item was already paired
+          Object.keys(newPairs).forEach(key => {
+            if (newPairs[key] === rightIndex) {
+              delete newPairs[key];
+            }
+          });
+          
+          newPairs[selectedLeft] = rightIndex;
+          setPairs(newPairs);
+          setAnswer({ pairs: newPairs });
+          setSelectedLeft(null);
+        }
+      };
+      
+      const removePair = (leftIndex) => {
+        if (submitted) return;
+        const newPairs = { ...pairs };
+        delete newPairs[leftIndex];
+        setPairs(newPairs);
+        setAnswer({ pairs: newPairs });
+      };
+      
+      const getPairForRight = (rightIndex) => {
+        return Object.keys(pairs).find(left => pairs[left] === rightIndex);
+      };
+      
+      const isCorrectPair = (leftIndex) => {
+        return task.correctPairs[leftIndex] === pairs[leftIndex];
+      };
+      
+      return (
+        <div className="matching-container">
+          <div className="matching-instructions">
+            Click an item on the left, then click its match on the right
+          </div>
+          
+          <div className="matching-columns">
+            {/* Left Column */}
+            <div className="matching-column">
+              <div className="matching-column-header">Items</div>
+              {task.leftItems.map((item, index) => {
+                let className = 'matching-item';
+                const isPaired = pairs[index] !== undefined;
+                
+                if (selectedLeft === index) className += ' selected';
+                if (isPaired) className += ' matched';
+                if (submitted) {
+                  className += ' disabled';
+                  if (showCorrect && isPaired) {
+                    className += isCorrectPair(index) ? ' correct' : ' incorrect';
+                  }
+                }
+                
+                return (
+                  <div
+                    key={index}
+                    className={className}
+                    onClick={() => isPaired && !submitted ? removePair(index) : handleLeftClick(index)}
+                  >
+                    <span className="matching-letter">{leftLetters[index]}</span>
+                    <span style={{ flex: 1 }}>{item}</span>
+                    {isPaired && (
+                      <span className="matching-pair-indicator">
+                        → {rightNumbers[pairs[index]]}
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+            
+            {/* Lines indicator */}
+            <div className="matching-lines">⟷</div>
+            
+            {/* Right Column */}
+            <div className="matching-column">
+              <div className="matching-column-header">Matches</div>
+              {task.rightItems.map((item, index) => {
+                let className = 'matching-item';
+                const pairedLeftIndex = getPairForRight(index);
+                const isPaired = pairedLeftIndex !== undefined;
+                
+                if (isPaired) className += ' matched';
+                if (submitted) {
+                  className += ' disabled';
+                  if (showCorrect && isPaired) {
+                    className += isCorrectPair(parseInt(pairedLeftIndex)) ? ' correct' : ' incorrect';
+                  }
+                }
+                
+                return (
+                  <div
+                    key={index}
+                    className={className}
+                    onClick={() => handleRightClick(index)}
+                  >
+                    <span className="matching-letter">{rightNumbers[index]}</span>
+                    <span style={{ flex: 1 }}>{item}</span>
+                    {isPaired && (
+                      <span className="matching-pair-indicator">
+                        ← {leftLetters[pairedLeftIndex]}
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      );
+    }
+    
+    // =====================================================
+    // FILL IN THE BLANKS QUESTION COMPONENT
+    // =====================================================
+    
+    function FillBlanksQuestion({ task, answer, setAnswer, submitted, showCorrect }) {
+      const [selectedWord, setSelectedWord] = useState(null);
+      const [lastTaskId, setLastTaskId] = useState(null);
+      const [shuffledWordBank, setShuffledWordBank] = useState([]);
+      
+      useEffect(() => {
+        if (task.id !== lastTaskId) {
+          // Create shuffled word bank from all correct answers
+          const words = Object.values(task.blanks).map(b => b.answer);
+          setShuffledWordBank(shuffleArray(words));
+          setLastTaskId(task.id);
+        }
+      }, [task.id, task.blanks, lastTaskId]);
+      
+      const blanks = answer?.blanks || {};
+      
+      const handleBlankClick = (blankId) => {
+        if (submitted) return;
+        
+        if (selectedWord !== null) {
+          // Place the selected word in this blank
+          const newBlanks = { ...blanks, [blankId]: selectedWord };
+          setAnswer({ blanks: newBlanks });
+          setSelectedWord(null);
+        } else if (blanks[blankId]) {
+          // Clear this blank
+          const newBlanks = { ...blanks };
+          delete newBlanks[blankId];
+          setAnswer({ blanks: newBlanks });
+        }
+      };
+      
+      const handleWordClick = (word) => {
+        if (submitted) return;
+        
+        if (selectedWord === word) {
+          setSelectedWord(null);
+        } else {
+          setSelectedWord(word);
+        }
+      };
+      
+      const isWordUsed = (word) => {
+        return Object.values(blanks).includes(word);
+      };
+      
+      const isBlankCorrect = (blankId) => {
+        const blankConfig = task.blanks[blankId];
+        const userAnswer = blanks[blankId]?.toLowerCase().trim();
+        
+        if (userAnswer === blankConfig.answer.toLowerCase()) return true;
+        if (blankConfig.acceptAlternatives) {
+          return blankConfig.acceptAlternatives.some(
+            alt => alt.toLowerCase() === userAnswer
+          );
+        }
+        return false;
+      };
+      
+      // Parse template and render with blanks
+      const renderPassage = () => {
+        const parts = task.template.split(/(\{\{[^}]+\}\})/g);
+        
+        return parts.map((part, index) => {
+          const match = part.match(/\{\{([^}]+)\}\}/);
+          if (match) {
+            const blankId = match[1];
+            const value = blanks[blankId] || '';
+            
+            let className = 'blank-input';
+            if (submitted && showCorrect) {
+              className += isBlankCorrect(blankId) ? ' correct' : ' incorrect';
+            }
+            
+            return (
+              <input
+                key={index}
+                type="text"
+                className={className}
+                value={value}
+                onClick={() => handleBlankClick(blankId)}
+                readOnly
+                disabled={submitted}
+                placeholder="click to fill"
+                style={{ width: Math.max(120, value.length * 10 + 40) + 'px' }}
+              />
+            );
+          }
+          return <span key={index}>{part}</span>;
+        });
+      };
+      
+      return (
+        <div className="fill-blanks-container">
+          <div className="fill-blanks-passage">
+            {renderPassage()}
+          </div>
+          
+          {!submitted && (
+            <div className="word-bank">
+              <div className="word-bank-header">Word Bank — Click a word, then click a blank</div>
+              <div className="word-bank-words">
+                {shuffledWordBank.map((word, index) => {
+                  let className = 'word-bank-word';
+                  if (isWordUsed(word)) className += ' used';
+                  if (selectedWord === word) className += ' selected';
+                  
+                  return (
+                    <button
+                      key={index}
+                      className={className}
+                      onClick={() => handleWordClick(word)}
+                      disabled={isWordUsed(word)}
+                      type="button"
+                    >
+                      {word}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+          
+          {submitted && showCorrect && (
+            <div style={{ marginTop: 'var(--space-md)', fontSize: '0.9rem', color: 'var(--color-text-muted)' }}>
+              <strong>Correct answers:</strong> {Object.values(task.blanks).map(b => b.answer).join(', ')}
+            </div>
+          )}
+        </div>
+      );
+    }
+    
+    // =====================================================
+    // CATEGORISATION QUESTION COMPONENT
+    // =====================================================
+    
+    function CategoriseQuestion({ task, answer, setAnswer, submitted, showCorrect }) {
+      const [pool, setPool] = useState([]);
+      const [categories, setCategories] = useState({});
+      const [draggedItem, setDraggedItem] = useState(null);
+      const [dragOverCategory, setDragOverCategory] = useState(null);
+      const [lastTaskId, setLastTaskId] = useState(null);
+      
+      useEffect(() => {
+        if (task.id !== lastTaskId) {
+          // Initialize pool with shuffled items
+          const items = task.items.map((item, index) => ({
+            ...item,
+            id: index
+          }));
+          setPool(shuffleArray(items));
+          
+          // Initialize empty categories
+          const cats = {};
+          task.categories.forEach((_, index) => {
+            cats[index] = [];
+          });
+          setCategories(cats);
+          setAnswer({ categories: cats });
+          setLastTaskId(task.id);
+        }
+      }, [task.id, task.items, lastTaskId]);
+      
+      useEffect(() => {
+        if (answer?.categories) {
+          setCategories(answer.categories);
+          // Update pool to remove items that are in categories
+          const usedIds = Object.values(answer.categories).flat().map(i => i.id);
+          const remainingPool = task.items
+            .map((item, index) => ({ ...item, id: index }))
+            .filter(item => !usedIds.includes(item.id));
+          setPool(remainingPool);
+        }
+      }, [answer]);
+      
+      const handleDragStart = (e, item, fromCategory = null) => {
+        if (submitted) return;
+        setDraggedItem({ item, fromCategory });
+        e.dataTransfer.effectAllowed = 'move';
+      };
+      
+      const handleDragOver = (e, categoryIndex) => {
+        e.preventDefault();
+        if (submitted) return;
+        setDragOverCategory(categoryIndex);
+      };
+      
+      const handleDragLeave = () => {
+        setDragOverCategory(null);
+      };
+      
+      const handleDrop = (e, categoryIndex) => {
+        e.preventDefault();
+        if (submitted || !draggedItem) return;
+        
+        const { item, fromCategory } = draggedItem;
+        
+        // Remove from source
+        if (fromCategory !== null) {
+          const newCats = { ...categories };
+          newCats[fromCategory] = newCats[fromCategory].filter(i => i.id !== item.id);
+          
+          // Add to destination
+          newCats[categoryIndex] = [...newCats[categoryIndex], item];
+          setCategories(newCats);
+          setAnswer({ categories: newCats });
+        } else {
+          // From pool
+          setPool(pool.filter(i => i.id !== item.id));
+          const newCats = { ...categories };
+          newCats[categoryIndex] = [...newCats[categoryIndex], item];
+          setCategories(newCats);
+          setAnswer({ categories: newCats });
+        }
+        
+        setDraggedItem(null);
+        setDragOverCategory(null);
+      };
+      
+      const handleDropToPool = (e) => {
+        e.preventDefault();
+        if (submitted || !draggedItem || draggedItem.fromCategory === null) return;
+        
+        const { item, fromCategory } = draggedItem;
+        
+        // Remove from category
+        const newCats = { ...categories };
+        newCats[fromCategory] = newCats[fromCategory].filter(i => i.id !== item.id);
+        setCategories(newCats);
+        setAnswer({ categories: newCats });
+        
+        // Add back to pool
+        setPool([...pool, item]);
+        
+        setDraggedItem(null);
+      };
+      
+      const handleDragEnd = () => {
+        setDraggedItem(null);
+        setDragOverCategory(null);
+      };
+      
+      const handleItemClick = (item, fromCategory = null) => {
+        if (submitted) return;
+        // Simple click to cycle through categories (accessibility alternative to drag)
+        // Not implementing full click cycling for brevity, drag is primary
+      };
+      
+      const isItemCorrect = (item, categoryIndex) => {
+        return item.correctCategory === categoryIndex;
+      };
+      
+      return (
+        <div className="categorise-container">
+          {/* Item Pool */}
+          <div 
+            className={`categorise-items-pool ${pool.length === 0 ? 'empty' : ''}`}
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={handleDropToPool}
+          >
+            {pool.length === 0 ? (
+              <span>All items sorted! ✓</span>
+            ) : (
+              <>
+                <div className="categorise-pool-header">Drag items to the correct category</div>
+                <div className="categorise-pool-items">
+                  {pool.map((item) => (
+                    <div
+                      key={item.id}
+                      className={`categorise-item ${draggedItem?.item.id === item.id ? 'dragging' : ''}`}
+                      draggable={!submitted}
+                      onDragStart={(e) => handleDragStart(e, item, null)}
+                      onDragEnd={handleDragEnd}
+                    >
+                      {item.text}
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+          
+          {/* Categories */}
+          <div className="categorise-categories">
+            {task.categories.map((categoryName, catIndex) => (
+              <div
+                key={catIndex}
+                className={`categorise-category ${dragOverCategory === catIndex ? 'drag-over' : ''}`}
+                onDragOver={(e) => handleDragOver(e, catIndex)}
+                onDragLeave={handleDragLeave}
+                onDrop={(e) => handleDrop(e, catIndex)}
+              >
+                <div className="categorise-category-header">{categoryName}</div>
+                <div className="categorise-category-items">
+                  {categories[catIndex]?.length === 0 ? (
+                    <div className="categorise-category-empty">Drop items here</div>
+                  ) : (
+                    categories[catIndex]?.map((item) => {
+                      let className = 'categorise-item';
+                      if (submitted) {
+                        className += ' disabled';
+                        if (showCorrect) {
+                          className += isItemCorrect(item, catIndex) ? ' correct' : ' incorrect';
+                        }
+                      }
+                      if (draggedItem?.item.id === item.id) className += ' dragging';
+                      
+                      return (
+                        <div
+                          key={item.id}
+                          className={className}
+                          draggable={!submitted}
+                          onDragStart={(e) => handleDragStart(e, item, catIndex)}
+                          onDragEnd={handleDragEnd}
+                        >
+                          {item.text}
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+    
+    // =====================================================
+    // MULTIPLE RESPONSE QUESTION COMPONENT
+    // =====================================================
+    
+    function MultipleResponseQuestion({ task, answer, setAnswer, submitted, showCorrect }) {
+      const [shuffledOptions, setShuffledOptions] = useState([]);
+      const [lastTaskId, setLastTaskId] = useState(null);
+      
+      useEffect(() => {
+        if (task.id !== lastTaskId) {
+          const indexed = task.options.map((text, originalIndex) => ({
+            text,
+            originalIndex
+          }));
+          setShuffledOptions(shuffleArray(indexed));
+          setLastTaskId(task.id);
+        }
+      }, [task.id, task.options, lastTaskId]);
+      
+      const selected = answer?.selected || [];
+      
+      const handleToggle = (originalIndex) => {
+        if (submitted) return;
+        
+        const newSelected = selected.includes(originalIndex)
+          ? selected.filter(i => i !== originalIndex)
+          : [...selected, originalIndex];
+        
+        setAnswer({ selected: newSelected });
+      };
+      
+      const isCorrectAnswer = (originalIndex) => {
+        return task.correctAnswers.includes(originalIndex);
+      };
+      
+      if (shuffledOptions.length === 0) return null;
+      
+      return (
+        <div>
+          <div className="multiple-response-hint">
+            Select ALL that apply ({task.correctAnswers.length} correct answer{task.correctAnswers.length !== 1 ? 's' : ''})
+          </div>
+          <div className="multiple-response-list">
+            {shuffledOptions.map((option, displayIndex) => {
+              const isSelected = selected.includes(option.originalIndex);
+              const isCorrect = isCorrectAnswer(option.originalIndex);
+              
+              let className = 'multiple-response-item';
+              if (isSelected) className += ' selected';
+              
+              if (submitted) {
+                className = 'multiple-response-item disabled';
+                if (showCorrect) {
+                  if (isSelected && isCorrect) {
+                    className += ' correct';
+                  } else if (isSelected && !isCorrect) {
+                    className += ' incorrect';
+                  } else if (!isSelected && isCorrect) {
+                    className += ' missed';
+                  }
+                }
+              }
+              
+              return (
+                <div
+                  key={displayIndex}
+                  className={className}
+                  onClick={() => handleToggle(option.originalIndex)}
+                >
+                  <div className="multiple-response-checkbox">
+                    {isSelected && '✓'}
+                    {submitted && showCorrect && !isSelected && isCorrect && '!'}
+                  </div>
+                  <span>{option.text}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+    
+    // =====================================================
+    // CLOZE DROPDOWN QUESTION COMPONENT
+    // =====================================================
+    
+    function ClozeDropdownQuestion({ task, answer, setAnswer, submitted, showCorrect }) {
+      const selections = answer?.selections || {};
+      
+      const handleChange = (blankId, value) => {
+        if (submitted) return;
+        
+        const newSelections = { ...selections, [blankId]: parseInt(value) };
+        setAnswer({ selections: newSelections });
+      };
+      
+      const isBlankCorrect = (blankId) => {
+        return task.blanks[blankId].correctIndex === selections[blankId];
+      };
+      
+      // Parse template and render with dropdowns
+      const renderPassage = () => {
+        const parts = task.template.split(/(\{\{[^}]+\}\})/g);
+        
+        return parts.map((part, index) => {
+          const match = part.match(/\{\{([^}]+)\}\}/);
+          if (match) {
+            const blankId = match[1];
+            const blankConfig = task.blanks[blankId];
+            const value = selections[blankId];
+            
+            let className = 'cloze-dropdown';
+            if (submitted && showCorrect) {
+              className += isBlankCorrect(blankId) ? ' correct' : ' incorrect';
+            }
+            
+            return (
+              <select
+                key={index}
+                className={className}
+                value={value !== undefined ? value : ''}
+                onChange={(e) => handleChange(blankId, e.target.value)}
+                disabled={submitted}
+              >
+                <option value="">Select...</option>
+                {blankConfig.options.map((opt, optIndex) => (
+                  <option key={optIndex} value={optIndex}>
+                    {opt}
+                  </option>
+                ))}
+              </select>
+            );
+          }
+          return <span key={index}>{part}</span>;
+        });
+      };
+      
+      return (
+        <div className="cloze-passage">
+          {renderPassage()}
+        </div>
+      );
+    }
+    
+    // =====================================================
+    // SUPPLEMENTARY QUESTION COMPONENT
+    // =====================================================
+    
+    function SupplementaryQuestion({
+      task,
+      suppTask,
+      answer,
+      setAnswer,
+      submitted,
+      onSubmit,
+      attempts,
+      suppCorrect,
+      isComplete,
+      savedAnswer,
+      canProceed
+    }) {
+      const canSubmit = () => {
+        if (!answer) return false;
+        if (suppTask.type === 'multiple-choice' || suppTask.type === 'true-false') {
+          return answer.selected !== undefined;
+        }
+        return answer.text && answer.text.trim().length > 0;
+      };
+      
+      const displayAnswer = savedAnswer || answer;
+      const showFeedback = submitted || isComplete;
+      const maxAttempts = CONFIG.MAX_SUPPLEMENTARY_ATTEMPTS;
+      
+      const getAnswerText = () => {
+        if (!displayAnswer) return 'N/A';
+        if (suppTask.type === 'multiple-choice') {
+          return suppTask.options[displayAnswer.selected];
+        }
+        if (suppTask.type === 'true-false') {
+          return displayAnswer.selected ? 'True' : 'False';
+        }
+        return displayAnswer.text || 'N/A';
+      };
+      
+      const getCorrectAnswerText = () => {
+        if (suppTask.type === 'multiple-choice') {
+          return suppTask.options[suppTask.correctAnswer];
+        }
+        if (suppTask.type === 'true-false') {
+          return suppTask.correctAnswer ? 'True' : 'False';
+        }
+        return suppTask.correctAnswer;
+      };
+      
+      return (
+        <div className={`supplementary-box ${isComplete ? 'complete' : ''}`}>
+          <div className="supplementary-header">
+            <span className="supplementary-badge">
+              <span>📝</span>
+              <span>Follow-up Question</span>
+            </span>
+            <span className="supplementary-title">
+              {isComplete ? '✓ Completed' : `Attempt ${attempts + 1} of ${maxAttempts}`}
+            </span>
+          </div>
+          
+          <p className="supplementary-question">{suppTask.question}</p>
+          
+          {/* Show input controls only when not complete */}
+          {!isComplete && suppTask.type === 'multiple-choice' && (
+            <MultipleChoiceQuestion
+              task={suppTask}
+              answer={answer}
+              setAnswer={setAnswer}
+              submitted={submitted}
+              showCorrect={showFeedback}
+            />
+          )}
+          
+          {!isComplete && suppTask.type === 'true-false' && (
+            <TrueFalseQuestion
+              task={suppTask}
+              answer={answer}
+              setAnswer={setAnswer}
+              submitted={submitted}
+              showCorrect={showFeedback}
+            />
+          )}
+          
+          {/* Show saved answer when complete */}
+          {isComplete && displayAnswer && (
+            <div className="saved-answer-display">
+              <div className="saved-answer-label">Your Answer</div>
+              <div className="saved-answer-text">{getAnswerText()}</div>
+            </div>
+          )}
+          
+          {/* Feedback */}
+          {showFeedback && (
+            <div className={`feedback-box ${suppCorrect ? 'feedback-correct' : 'feedback-incorrect'}`}>
+              <div className="feedback-header">
+                <span className="feedback-icon">{suppCorrect ? '✅' : '❌'}</span>
+                <span className="feedback-title">{suppCorrect ? 'Correct!' : 'Not quite right'}</span>
+              </div>
+              <p className="feedback-explanation">{suppTask.explanation}</p>
+              
+              {!suppCorrect && isComplete && (
+                <div className="correct-answer-reveal">
+                  <div className="correct-answer-label">Correct Answer</div>
+                  <div className="correct-answer-text">{getCorrectAnswerText()}</div>
+                </div>
+              )}
+            </div>
+          )}
+          
+          {/* Submit button */}
+          {!submitted && !isComplete && (
+            <button
+              className="btn btn-primary"
+              onClick={onSubmit}
+              disabled={!canSubmit()}
+              style={{ marginTop: 'var(--space-lg)' }}
+            >
+              Submit Answer
+            </button>
+          )}
+          
+          {/* Proceed status */}
+          {isComplete && (
+            <div className={`proceed-status ${canProceed ? 'proceed-ready' : 'proceed-waiting'}`}>
+              {canProceed === false ? (
+                <>
+                  <span className="spinner spinner-small"></span>
+                  <span>Please review the feedback... You can proceed shortly.</span>
+                </>
+              ) : (
+                <>
+                  <span>✓</span>
+                  <span>Follow-up complete — you may now proceed</span>
+                </>
+              )}
+            </div>
+          )}
+        </div>
+      );
+    }
+    
+    // =====================================================
+    // MAIN QUESTION CARD
+    // =====================================================
+    
+    function QuestionCard({
+      task,
+      questionNumber,
+      totalQuestions,
+      answer,
+      setAnswer,
+      suppAnswer,
+      setSuppAnswer,
+      state,
+      onMainSubmit,
+      onSuppSubmit,
+      onNext,
+      onPrev,
+      isFirst,
+      isLast
+    }) {
+      const [isGrading, setIsGrading] = useState(false);
+      
+      const canSubmitMain = () => {
+        if (state.mainSubmitted && !state.needsRetry) return false;
+        if (!answer) return false;
+        
+        if (task.type === 'multiple-choice' || task.type === 'true-false') {
+          return answer.selected !== undefined;
+        }
+        if (task.type === 'free-text') {
+          return answer.text && answer.text.trim().length >= 10;
+        }
+        if (task.type === 'ordering') {
+          return answer.order && answer.order.length === task.items.length;
+        }
+        if (task.type === 'matching') {
+          return answer.pairs && Object.keys(answer.pairs).length === task.leftItems.length;
+        }
+        if (task.type === 'fill-blanks') {
+          const blankCount = Object.keys(task.blanks).length;
+          return answer.blanks && Object.keys(answer.blanks).length === blankCount;
+        }
+        if (task.type === 'categorise') {
+          // All items must be placed in categories
+          const totalItems = task.items.length;
+          const placedItems = Object.values(answer.categories || {}).flat().length;
+          return placedItems === totalItems;
+        }
+        if (task.type === 'multiple-response') {
+          return answer.selected && answer.selected.length > 0;
+        }
+        if (task.type === 'cloze-dropdown') {
+          const blankCount = Object.keys(task.blanks).length;
+          return answer.selections && Object.keys(answer.selections).length === blankCount;
+        }
+        return false;
+      };
+      
+      const handleMainSubmit = async () => {
+        if (task.type === 'free-text') {
+          setIsGrading(true);
+        }
+        await onMainSubmit();
+        setIsGrading(false);
+      };
+      
+      const handleRetry = () => {
+        if (task.type === 'free-text') {
+          setAnswer({ text: '' });
+        } else {
+          setAnswer(null);
+        }
+      };
+      
+      const canProceed = () => {
+        if (!state.mainSubmitted) return false;
+        if (state.needsRetry) return false;
+        if (state.needsSupplementary && !state.supplementaryComplete) return false;
+        if (state.supplementaryComplete && state.canProceedAfterSupp === false) return false;
+        return true;
+      };
+      
+      const getCorrectAnswerText = () => {
+        if (task.type === 'multiple-choice') {
+          return task.options[task.correctAnswer];
+        }
+        if (task.type === 'true-false') {
+          return task.correctAnswer ? 'True' : 'False';
+        }
+        return task.correctAnswer;
+      };
+      
+      return (
+        <div className="card question-card">
+          {/* Header */}
+          <div className="question-header">
+            <span className="question-badge">
+              <span>Q{questionNumber}</span>
+              <span style={{ opacity: 0.7 }}>of {totalQuestions}</span>
+            </span>
+            <span className="points-badge">
+              <span>⭐</span>
+              <span>{task.points} {task.points === 1 ? 'point' : 'points'}</span>
+            </span>
+          </div>
+          
+          {/* Question Text */}
+          <p className="question-text">{task.question}</p>
+          
+          {/* Question Input */}
+          {task.type === 'multiple-choice' && (
+            <MultipleChoiceQuestion
+              task={task}
+              answer={answer}
+              setAnswer={setAnswer}
+              submitted={state.mainSubmitted && !state.needsRetry}
+              showCorrect={state.mainSubmitted}
+            />
+          )}
+          
+          {task.type === 'true-false' && (
+            <TrueFalseQuestion
+              task={task}
+              answer={answer}
+              setAnswer={setAnswer}
+              submitted={state.mainSubmitted && !state.needsRetry}
+              showCorrect={state.mainSubmitted}
+            />
+          )}
+          
+          {task.type === 'free-text' && (
+            <FreeTextQuestion
+              task={task}
+              answer={answer}
+              setAnswer={setAnswer}
+              submitted={state.mainSubmitted && !state.needsRetry}
+            />
+          )}
+          
+          {task.type === 'ordering' && (
+            <OrderingQuestion
+              task={task}
+              answer={answer}
+              setAnswer={setAnswer}
+              submitted={state.mainSubmitted && !state.needsRetry}
+              showCorrect={state.mainSubmitted}
+            />
+          )}
+          
+          {task.type === 'matching' && (
+            <MatchingQuestion
+              task={task}
+              answer={answer}
+              setAnswer={setAnswer}
+              submitted={state.mainSubmitted && !state.needsRetry}
+              showCorrect={state.mainSubmitted}
+            />
+          )}
+          
+          {task.type === 'fill-blanks' && (
+            <FillBlanksQuestion
+              task={task}
+              answer={answer}
+              setAnswer={setAnswer}
+              submitted={state.mainSubmitted && !state.needsRetry}
+              showCorrect={state.mainSubmitted}
+            />
+          )}
+          
+          {task.type === 'categorise' && (
+            <CategoriseQuestion
+              task={task}
+              answer={answer}
+              setAnswer={setAnswer}
+              submitted={state.mainSubmitted && !state.needsRetry}
+              showCorrect={state.mainSubmitted}
+            />
+          )}
+          
+          {task.type === 'multiple-response' && (
+            <MultipleResponseQuestion
+              task={task}
+              answer={answer}
+              setAnswer={setAnswer}
+              submitted={state.mainSubmitted && !state.needsRetry}
+              showCorrect={state.mainSubmitted}
+            />
+          )}
+          
+          {task.type === 'cloze-dropdown' && (
+            <ClozeDropdownQuestion
+              task={task}
+              answer={answer}
+              setAnswer={setAnswer}
+              submitted={state.mainSubmitted && !state.needsRetry}
+              showCorrect={state.mainSubmitted}
+            />
+          )}
+          
+          {/* Grading Indicator */}
+          {isGrading && (
+            <div className="grading-indicator">
+              <span className="spinner"></span>
+              <span className="grading-text">AI is grading your response...</span>
+            </div>
+          )}
+          
+          {/* Main Feedback - Show even when retry needed so student can learn */}
+          {state.mainSubmitted && state.feedback && (
+            <div className={`feedback-box ${
+              state.isCorrect ? 'feedback-correct' : 
+              (state.aiGrading?.score >= 50 ? 'feedback-partial' : 'feedback-incorrect')
+            }`}>
+              <div className="feedback-header">
+                <span className="feedback-icon">
+                  {state.isCorrect ? '✅' : (state.aiGrading?.score >= 50 ? '⚡' : '❌')}
+                </span>
+                <span className="feedback-title">
+                  {state.isCorrect ? 'Correct!' : 
+                   (task.type === 'free-text' ? 'Answer Graded' : 'Not quite right')}
+                </span>
+                {task.type === 'free-text' && state.aiGrading && (
+                  <span className="feedback-score">{state.aiGrading.score}%</span>
+                )}
+              </div>
+              
+              <p className="feedback-explanation">
+                {state.feedback.feedback || state.feedback || task.explanation}
+              </p>
+              
+              {/* AI Feedback Details */}
+              {task.type === 'free-text' && state.aiGrading && (
+                <div className="ai-feedback">
+                  {state.aiGrading.goodPoints && state.aiGrading.goodPoints.length > 0 && (
+                    <div className="ai-feedback-section">
+                      <div className="ai-feedback-label good">✓ Strong Points</div>
+                      <ul className="ai-feedback-list">
+                        {state.aiGrading.goodPoints.map((point, i) => (
+                          <li key={i}>{point}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  
+                  {state.aiGrading.missedPoints && state.aiGrading.missedPoints.length > 0 && (
+                    <div className="ai-feedback-section">
+                      <div className="ai-feedback-label improve">△ Could Include</div>
+                      <ul className="ai-feedback-list">
+                        {state.aiGrading.missedPoints.map((point, i) => (
+                          <li key={i}>{point}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  
+                  {state.aiGrading.improvements && (
+                    <div className="ai-feedback-section">
+                      <div className="ai-feedback-label tip">💡 Suggestion</div>
+                      <p className="ai-feedback-tip">{state.aiGrading.improvements}</p>
+                    </div>
+                  )}
+                </div>
+              )}
+              
+              {/* Correct Answer Reveal for MCQ/TF */}
+              {!state.isCorrect && task.type !== 'free-text' && (
+                <div className="correct-answer-reveal">
+                  <div className="correct-answer-label">Correct Answer</div>
+                  <div className="correct-answer-text">{getCorrectAnswerText()}</div>
+                </div>
+              )}
+            </div>
+          )}
+          
+          {/* Retry Banner */}
+          {state.needsRetry && (
+            <div className="retry-banner">
+              <h3>📝 Please Improve Your Answer</h3>
+              <p>Your response scored below 50%. Use the feedback above to expand and improve your answer, then resubmit.</p>
+            </div>
+          )}
+          
+          {/* Supplementary Question */}
+          {((state.needsSupplementary && state.mainSubmitted && !state.needsRetry) ||
+            state.showCompletedFeedback) && task.supplementary && (
+            <SupplementaryQuestion
+              task={task}
+              suppTask={task.supplementary}
+              answer={suppAnswer}
+              setAnswer={setSuppAnswer}
+              submitted={state.suppSubmitted}
+              onSubmit={onSuppSubmit}
+              attempts={state.suppAttempts || 0}
+              suppCorrect={state.suppCorrect}
+              isComplete={state.supplementaryComplete}
+              savedAnswer={state.suppAnswerSaved}
+              canProceed={state.canProceedAfterSupp}
+            />
+          )}
+          
+          {/* Navigation */}
+          <div className="question-nav">
+            <button
+              className="btn btn-secondary"
+              onClick={onPrev}
+              disabled={isFirst}
+            >
+              ← Previous
+            </button>
+            
+            {!state.mainSubmitted || state.needsRetry ? (
+              <button
+                className="btn btn-primary btn-large"
+                onClick={handleMainSubmit}
+                disabled={!canSubmitMain() || isGrading}
+              >
+                {isGrading ? (
+                  <>
+                    <span className="spinner spinner-small"></span>
+                    <span>Grading...</span>
+                  </>
+                ) : state.needsRetry ? (
+                  'Resubmit Improved Answer'
+                ) : (
+                  'Submit Answer'
+                )}
+              </button>
+            ) : (
+              <button
+                className="btn btn-primary btn-large"
+                onClick={onNext}
+                disabled={!canProceed()}
+              >
+                {isLast ? 'Review Answers →' : 'Next Question →'}
+              </button>
+            )}
+          </div>
+        </div>
+      );
+    }
+    
+    // =====================================================
+    // ENTRY / LOGIN SCREENS
+    // =====================================================
+    
+    function EntryScreen({ onStudentStart, onTeacherLogin }) {
+      const [name, setName] = useState('');
+      const [error, setError] = useState('');
+      
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        const trimmedName = name.trim();
+        
+        if (trimmedName.length < 2) {
+          setError('Please enter your full name (at least 2 characters)');
+          return;
+        }
+        
+        // Check for saved progress
+        const savedProgress = loadProgressFromStorage(trimmedName);
+        onStudentStart(trimmedName, savedProgress);
+      };
+      
+      return (
+        <div className="login-container">
+          <div className="card login-card">
+            <div className="login-icon">📚</div>
+            
+            <h2>{CONFIG.title || 'Interactive Homework'}</h2>
+            <p className="login-subtitle">
+              {CONFIG.subject}
+              {CONFIG.yearGroup && ` • ${CONFIG.yearGroup}`}
+            </p>
+            
+            <form className="login-form" onSubmit={handleSubmit}>
+              <div className="form-group">
+                <label className="form-label">Your Name</label>
+                <input
+                  type="text"
+                  className="form-input"
+                  placeholder="Enter your full name"
+                  value={name}
+                  onChange={(e) => { setName(e.target.value); setError(''); }}
+                  autoFocus
+                />
+              </div>
+              
+              {error && (
+                <div className="error-message">
+                  <span>⚠️</span>
+                  <span>{error}</span>
+                </div>
+              )}
+              
+              <button type="submit" className="btn btn-primary btn-large" style={{ width: '100%' }}>
+                Start Homework
+              </button>
+            </form>
+            
+            <div className="login-divider">or</div>
+            
+            <button
+              className="btn btn-secondary"
+              style={{ width: '100%' }}
+              onClick={onTeacherLogin}
+            >
+              🔐 Teacher Login
+            </button>
+          </div>
+        </div>
+      );
+    }
+    
+    function TeacherLoginScreen({ onLogin, onBack }) {
+      const [password, setPassword] = useState('');
+      const [error, setError] = useState('');
+      
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        const correctPassword = CONFIG.teacherPassword || CONFIG.TEACHER_PASSWORD || 'teacher123';
+        
+        if (password === correctPassword) {
+          onLogin();
+        } else {
+          setError('Incorrect password');
+          setPassword('');
+        }
+      };
+      
+      return (
+        <div className="login-container">
+          <div className="card login-card">
+            <div className="login-icon">👩‍🏫</div>
+            
+            <h2>Teacher Dashboard</h2>
+            <p className="login-subtitle">Access student submissions and analytics</p>
+            
+            <form className="login-form" onSubmit={handleSubmit}>
+              <div className="form-group">
+                <label className="form-label">Password</label>
+                <input
+                  type="password"
+                  className="form-input"
+                  placeholder="Enter teacher password"
+                  value={password}
+                  onChange={(e) => { setPassword(e.target.value); setError(''); }}
+                  autoFocus
+                />
+              </div>
+              
+              {error && (
+                <div className="error-message">
+                  <span>⚠️</span>
+                  <span>{error}</span>
+                </div>
+              )}
+              
+              <button type="submit" className="btn btn-primary btn-large" style={{ width: '100%' }}>
+                Access Dashboard
+              </button>
+            </form>
+            
+            <div className="login-divider">or</div>
+            
+            <button
+              className="btn btn-secondary"
+              style={{ width: '100%' }}
+              onClick={onBack}
+            >
+              ← Back to Student Login
+            </button>
+          </div>
+        </div>
+      );
+    }
+    
+    // =====================================================
+    // REVIEW SCREEN
+    // =====================================================
+    
+    function ReviewScreen({ questionStates, answers, onSubmit, onBack }) {
+      const score = calculateScore(questionStates, TASKS);
+      
+      const getStatus = (task) => {
+        const state = questionStates[task.id];
+        if (!state) return { icon: '⏳', className: 'incomplete', label: 'Not answered' };
+        if (state.isCorrect) return { icon: '✅', className: 'correct', label: 'Correct' };
+        if (state.aiGrading?.score >= 70) return { icon: '✅', className: 'correct', label: `${state.aiGrading.score}%` };
+        if (state.aiGrading?.score >= 50) return { icon: '⚡', className: 'partial', label: `${state.aiGrading.score}%` };
+        return { icon: '❌', className: 'incorrect', label: state.aiGrading ? `${state.aiGrading.score}%` : 'Incorrect' };
+      };
+      
+      return (
+        <div className="card">
+          <div className="review-header">
+            <h2>Review Your Answers</h2>
+            <p style={{ color: 'var(--color-text-muted)' }}>
+              Check your responses before final submission
+            </p>
+          </div>
+          
+          <div className="review-list">
+            {TASKS.map((task, index) => {
+              const status = getStatus(task);
+              return (
+                <div key={task.id} className="review-item">
+                  <div className={`review-status ${status.className}`}>
+                    {status.icon}
+                  </div>
+                  <div className="review-content">
+                    <div className="review-question">
+                      Q{index + 1}: {task.question.length > 60 ? task.question.substring(0, 60) + '...' : task.question}
+                    </div>
+                    <div className="review-score">{status.label}</div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          
+          <div className="review-actions">
+            <button className="btn btn-secondary" onClick={onBack}>
+              ← Back to Questions
+            </button>
+            <button className="btn btn-success" onClick={() => onSubmit(score)}>
+              Continue to Submit ({score.percentage}%)
+            </button>
+          </div>
+        </div>
+      );
+    }
+    
+    // =====================================================
+    // SUBMISSION FORM
+    // =====================================================
+    
+    function SubmissionForm({ submission, onSubmitSuccess, onBack }) {
+      const [comments, setComments] = useState('');
+      const [confirmed, setConfirmed] = useState(false);
+      const [submitting, setSubmitting] = useState(false);
+      const [error, setError] = useState(null);
+      
+      const passThreshold = CONFIG.passThreshold || CONFIG.PASS_THRESHOLD || 70;
+      const passed = submission.score >= passThreshold;
+      
+      const handleSubmit = async (e) => {
+        e.preventDefault();
+        
+        if (!confirmed) {
+          setError('Please confirm that this is your own work');
+          return;
+        }
+        
+        setSubmitting(true);
+        setError(null);
+        
+        const fullSubmission = {
+          ...submission,
+          studentComments: comments,
+          confirmedOwnWork: confirmed,
+          submittedAt: new Date().toISOString()
+        };
+        
+        try {
+          const response = await fetch('/.netlify/functions/submit-homework', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(fullSubmission)
+          });
+          
+          const result = await response.json();
+          
+          if (response.ok && result.success) {
+            // Clean up local progress
+            try {
+              const key = `${CONFIG.LOCAL_STORAGE_KEY}_progress_${submission.studentName}`;
+              localStorage.removeItem(key);
+              
+              await fetch('/.netlify/functions/save-progress', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  studentName: submission.studentName,
+                  percentComplete: 100,
+                  completed: true
+                })
+              });
+            } catch (cleanupError) {
+              console.log('Cleanup note:', cleanupError);
+            }
+            
+            onSubmitSuccess({ ...fullSubmission, submissionId: result.submissionId });
+          } else {
+            setError(result.error || 'Submission failed. Please try again.');
+          }
+        } catch (err) {
+          console.error('Submission error:', err);
+          setError('Network error. Please check your connection and try again.');
+        } finally {
+          setSubmitting(false);
+        }
+      };
+      
+      return (
+        <div className="submission-container">
+          <div className={`score-display ${passed ? 'pass' : 'fail'}`}>
+            <div className="score-value">{submission.score}%</div>
+            <div className="score-label">
+              {submission.earnedPoints} / {submission.totalPoints} points
+            </div>
+            <div className="score-status">
+              {passed ? '✓ Passed' : '✗ Below threshold'}
+            </div>
+          </div>
+          
+          <div className="card">
+            <form onSubmit={handleSubmit}>
+              <div className="form-group">
+                <label className="form-label">Comments for your teacher (optional)</label>
+                <textarea
+                  className="free-text-input"
+                  value={comments}
+                  onChange={(e) => setComments(e.target.value)}
+                  placeholder="Any comments about this homework, difficulties you faced, or questions..."
+                  rows={3}
+                  style={{ minHeight: '100px' }}
+                />
+              </div>
+              
+              <div className="checkbox-group">
+                <input
+                  type="checkbox"
+                  id="confirm-own-work"
+                  checked={confirmed}
+                  onChange={(e) => setConfirmed(e.target.checked)}
+                />
+                <label htmlFor="confirm-own-work">
+                  I confirm that this homework is my own work and I have not copied answers from other sources or used AI to generate my responses.
+                </label>
+              </div>
+              
+              {error && (
+                <div className="error-message">
+                  <span>⚠️</span>
+                  <span>{error}</span>
+                </div>
+              )}
+              
+              <div className="form-buttons">
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={onBack}
+                  disabled={submitting}
+                >
+                  ← Back to Review
+                </button>
+                <button
+                  type="submit"
+                  className="btn btn-success"
+                  disabled={submitting || !confirmed}
+                >
+                  {submitting ? (
+                    <>
+                      <span className="spinner spinner-small"></span>
+                      <span>Submitting...</span>
+                    </>
+                  ) : (
+                    '✓ Submit Homework'
+                  )}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      );
+    }
+    
+    // =====================================================
+    // SUCCESS SCREEN
+    // =====================================================
+    
+    function SuccessScreen({ submission, questions, questionStates, answers }) {
+      const [showReport, setShowReport] = useState(false);
+      const [report, setReport] = useState(null);
+      const [loadingReport, setLoadingReport] = useState(false);
+      const [reportError, setReportError] = useState(null);
+      
+      const generateReport = async () => {
+        setLoadingReport(true);
+        setReportError(null);
+        
+        try {
+          const questionResults = (questions || []).map(q => {
+            const state = questionStates?.[q.id] || {};
+            const answer = answers?.[q.id];
+            return {
+              question: q.question,
+              type: q.type,
+              isCorrect: state.isCorrect || false,
+              aiGrading: state.aiGrading || null,
+              answer: answer
+            };
+          });
+          
+          const response = await fetch('/.netlify/functions/generate-report', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              studentName: submission.studentName,
+              score: submission.score,
+              questionResults,
+              questions: questions || [],
+              subject: CONFIG.subject,
+              title: CONFIG.title
+            })
+          });
+          
+          if (!response.ok) throw new Error('Failed to generate report');
+          
+          const data = await response.json();
+          setReport(data.report);
+          setShowReport(true);
+        } catch (err) {
+          console.error('Report generation error:', err);
+          setReportError('Unable to generate report. Please try again.');
+        } finally {
+          setLoadingReport(false);
+        }
+      };
+      
+      const printReport = () => window.print();
+      
+      const getGradeClass = (grade) => {
+        if (!grade) return 'satisfactory';
+        const g = grade.toLowerCase();
+        if (g === 'excellent') return 'excellent';
+        if (g === 'good') return 'good';
+        if (g === 'satisfactory') return 'satisfactory';
+        return 'needs-improvement';
+      };
+      
+      return (
+        <div className="card">
+          <div className="success-container">
+            <div className="success-icon">🎉</div>
+            <h2>Homework Submitted!</h2>
+            <p>Excellent work, {submission.studentName}!</p>
+            
+            <div className="success-score">
+              <span>🏆</span>
+              <span>Final Score: {submission.score}%</span>
+            </div>
+            
+            <div className="success-details">
+              <p>Submitted at {formatDateTime(submission.submittedAt)}</p>
+            </div>
+            
+            {/* Report Actions */}
+            <div style={{ marginTop: 'var(--space-xl)', display: 'flex', flexDirection: 'column', gap: 'var(--space-md)' }}>
+              {!showReport && !loadingReport && (
+                <button
+                  className="btn btn-primary btn-large"
+                  onClick={generateReport}
+                >
+                  <span>📊</span>
+                  <span>Get Personalized Performance Report</span>
+                </button>
+              )}
+              
+              {loadingReport && (
+                <div className="grading-indicator">
+                  <span className="spinner"></span>
+                  <span className="grading-text">AI is analyzing your performance...</span>
+                </div>
+              )}
+              
+              {reportError && (
+                <div className="error-message" style={{ textAlign: 'center' }}>
+                  {reportError}
+                  <button onClick={generateReport} style={{ marginLeft: 'var(--space-md)', background: 'none', border: 'none', textDecoration: 'underline', cursor: 'pointer', color: 'inherit' }}>
+                    Try again
+                  </button>
+                </div>
+              )}
+            </div>
+            
+            {/* Performance Report */}
+            {showReport && report && (
+              <div style={{ marginTop: 'var(--space-xl)', padding: 'var(--space-xl)', background: 'var(--color-surface)', borderRadius: 'var(--radius-xl)', border: '1px solid var(--color-border)', textAlign: 'left' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)', marginBottom: 'var(--space-xl)', paddingBottom: 'var(--space-lg)', borderBottom: '2px solid var(--color-border-light)' }}>
+                  <span style={{ fontSize: '1.5rem' }}>📋</span>
+                  <h3 style={{ margin: 0 }}>Your Performance Report</h3>
+                </div>
+                
+                {/* Grade Badge */}
+                <div style={{ 
+                  display: 'inline-flex', alignItems: 'center', gap: 'var(--space-sm)', 
+                  padding: 'var(--space-md) var(--space-xl)', borderRadius: 'var(--radius-lg)',
+                  fontWeight: 700, fontSize: '1.25rem', marginBottom: 'var(--space-lg)',
+                  background: report.overallGrade === 'Excellent' ? 'var(--color-success-bg)' :
+                             report.overallGrade === 'Good' ? 'var(--color-info-bg)' :
+                             report.overallGrade === 'Satisfactory' ? 'var(--color-warning-bg)' :
+                             'var(--color-error-bg)',
+                  border: report.overallGrade === 'Excellent' ? '1px solid var(--color-success)' :
+                          report.overallGrade === 'Good' ? '1px solid var(--color-info)' :
+                          report.overallGrade === 'Satisfactory' ? '1px solid var(--color-warning)' :
+                          '1px solid var(--color-error)',
+                  color: report.overallGrade === 'Excellent' ? 'var(--color-success)' :
+                         report.overallGrade === 'Good' ? 'var(--color-info)' :
+                         report.overallGrade === 'Satisfactory' ? 'var(--color-warning)' : 'var(--color-error)'
+                }}>
+                  {report.overallGrade === 'Excellent' && '🌟'}
+                  {report.overallGrade === 'Good' && '👍'}
+                  {report.overallGrade === 'Satisfactory' && '📚'}
+                  {(report.overallGrade === 'Needs Improvement' || !report.overallGrade) && '💪'}
+                  <span>{report.overallGrade || 'Keep Improving'}</span>
+                </div>
+                
+                {/* Summary */}
+                <div style={{ marginBottom: 'var(--space-xl)', padding: 'var(--space-lg)', background: 'var(--color-bg-alt)', borderRadius: 'var(--radius-lg)' }}>
+                  <h4 style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)', marginBottom: 'var(--space-md)' }}>
+                    <span>📝</span> Summary
+                  </h4>
+                  <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.7 }}>{report.summary}</p>
+                </div>
+                
+                {/* Strengths */}
+                {report.strengths && report.strengths.length > 0 && (
+                  <div style={{ marginBottom: 'var(--space-xl)', padding: 'var(--space-lg)', background: 'var(--color-success-bg)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-success)' }}>
+                    <h4 style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)', marginBottom: 'var(--space-md)', color: 'var(--color-success)' }}>
+                      <span>✅</span> What You Did Well
+                    </h4>
+                    <ul style={{ margin: 0, paddingLeft: 'var(--space-lg)', color: 'var(--color-text-secondary)' }}>
+                      {report.strengths.map((s, i) => <li key={i} style={{ marginBottom: 'var(--space-sm)' }}>{s}</li>)}
+                    </ul>
+                  </div>
+                )}
+                
+                {/* Areas for Improvement */}
+                {report.areasForImprovement && report.areasForImprovement.length > 0 && (
+                  <div style={{ marginBottom: 'var(--space-xl)', padding: 'var(--space-lg)', background: 'var(--color-warning-bg)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-warning)' }}>
+                    <h4 style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)', marginBottom: 'var(--space-md)', color: 'var(--color-warning)' }}>
+                      <span>📈</span> Areas to Improve
+                    </h4>
+                    <ul style={{ margin: 0, paddingLeft: 'var(--space-lg)', color: 'var(--color-text-secondary)' }}>
+                      {report.areasForImprovement.map((a, i) => <li key={i} style={{ marginBottom: 'var(--space-sm)' }}>{a}</li>)}
+                    </ul>
+                  </div>
+                )}
+                
+                {/* Study Tips */}
+                {report.studyTips && report.studyTips.length > 0 && (
+                  <div style={{ marginBottom: 'var(--space-xl)', padding: 'var(--space-lg)', background: 'var(--color-info-bg)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-info)' }}>
+                    <h4 style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)', marginBottom: 'var(--space-md)', color: 'var(--color-info)' }}>
+                      <span>💡</span> Next Steps
+                    </h4>
+                    <ul style={{ margin: 0, paddingLeft: 'var(--space-lg)', color: 'var(--color-text-secondary)' }}>
+                      {report.studyTips.map((t, i) => <li key={i} style={{ marginBottom: 'var(--space-sm)' }}>{t}</li>)}
+                    </ul>
+                  </div>
+                )}
+                
+                {/* Encouragement */}
+                {report.encouragement && (
+                  <div style={{ padding: 'var(--space-lg)', background: 'var(--color-success-bg)', borderRadius: 'var(--radius-lg)', borderLeft: '3px solid var(--color-success)' }}>
+                    <h4 style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)', marginBottom: 'var(--space-md)', color: 'var(--color-success)' }}>
+                      <span>🌟</span> Keep Going!
+                    </h4>
+                    <p style={{ color: 'var(--color-text-secondary)', fontStyle: 'italic', lineHeight: 1.7 }}>{report.encouragement}</p>
+                  </div>
+                )}
+                
+                {/* Print Button */}
+                <div style={{ display: 'flex', gap: 'var(--space-md)', marginTop: 'var(--space-xl)', paddingTop: 'var(--space-lg)', borderTop: '1px solid var(--color-border-light)' }}>
+                  <button className="btn btn-primary" onClick={printReport}>
+                    <span>🖨️</span> Print Report
+                  </button>
+                  <button className="btn btn-secondary" onClick={() => setShowReport(false)}>
+                    Hide Report
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+    
+    // =====================================================
+    // TEACHER DASHBOARD
+    // =====================================================
+    
+    function TeacherDashboard({ onLogout }) {
+      const [submissions, setSubmissions] = useState([]);
+      const [inProgress, setInProgress] = useState([]);
+      const [selectedSubmission, setSelectedSubmission] = useState(null);
+      const [checkedSubmissions, setCheckedSubmissions] = useState([]);
+      const [loading, setLoading] = useState(true);
+      const [error, setError] = useState(null);
+      const [lastRefresh, setLastRefresh] = useState(new Date());
+      const [aiOverview, setAiOverview] = useState(null);
+      const [loadingOverview, setLoadingOverview] = useState(false);
+      
+      const teacherPassword = CONFIG.teacherPassword || CONFIG.TEACHER_PASSWORD || 'teacher123';
+      const passThreshold = CONFIG.passThreshold || CONFIG.PASS_THRESHOLD || 70;
+      
+      const loadData = useCallback(async () => {
+        setLoading(true);
+        setError(null);
+        
+        try {
+          // Fetch completed submissions
+          const submissionsRes = await fetch(
+            `/.netlify/functions/get-submissions?auth=${encodeURIComponent(teacherPassword)}`
+          );
+          
+          if (submissionsRes.ok) {
+            const data = await submissionsRes.json();
+            setSubmissions(data.submissions || []);
+          } else {
+            console.warn('Failed to fetch submissions');
+          }
+          
+          // Fetch in-progress students
+          const progressRes = await fetch(
+            `/.netlify/functions/save-progress?auth=${encodeURIComponent(teacherPassword)}`
+          );
+          
+          if (progressRes.ok) {
+            const data = await progressRes.json();
+            setInProgress(data.inProgress || []);
+          }
+        } catch (err) {
+          console.error('Error loading data:', err);
+          setError('Failed to load data from server');
+        } finally {
+          setLoading(false);
+          setLastRefresh(new Date());
+        }
+      }, [teacherPassword]);
+      
+      useEffect(() => {
+        loadData();
+        const interval = setInterval(loadData, CONFIG.DASHBOARD_REFRESH_INTERVAL);
+        return () => clearInterval(interval);
+      }, [loadData]);
+      
+      const toggleSubmissionCheck = (sub) => {
+        setCheckedSubmissions(prev => {
+          const exists = prev.find(s => s.id === sub.id);
+          if (exists) {
+            return prev.filter(s => s.id !== sub.id);
+          }
+          return [...prev, sub];
+        });
+      };
+      
+      const generateAIOverview = async () => {
+        if (checkedSubmissions.length === 0) return;
+        
+        setLoadingOverview(true);
+        setAiOverview(null);
+        
+        try {
+          const response = await fetch('/.netlify/functions/analyze-student-responses', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ submissions: checkedSubmissions })
+          });
+          
+          if (response.ok) {
+            const data = await response.json();
+            setAiOverview(data);
+          } else {
+            const errorData = await response.json();
+            setError(errorData.message || 'Failed to generate AI overview');
+          }
+        } catch (err) {
+          console.error('AI overview error:', err);
+          setError('Failed to generate AI overview');
+        } finally {
+          setLoadingOverview(false);
+        }
+      };
+      
+      if (loading && submissions.length === 0) {
+        return (
+          <div className="app-container dashboard-container">
+            <div className="loading-container">
+              <span className="spinner"></span>
+              <span className="loading-text">Loading dashboard...</span>
+            </div>
+          </div>
+        );
+      }
+      
+      return (
+        <div className="app-container dashboard-container">
+          {/* Header */}
+          <div className="dashboard-header">
+            <div className="dashboard-title">
+              <span style={{ fontSize: '1.5rem' }}>📊</span>
+              <h1>Teacher Dashboard</h1>
+            </div>
+            <div className="dashboard-actions">
+              <button className="btn btn-secondary" onClick={loadData}>
+                🔄 Refresh
+              </button>
+              <button className="btn btn-secondary" onClick={onLogout}>
+                Logout
+              </button>
+            </div>
+          </div>
+          
+          <p className="dashboard-meta">
+            Last updated: {formatDateTime(lastRefresh)} • Auto-refreshes every {CONFIG.DASHBOARD_REFRESH_INTERVAL / 1000}s
+          </p>
+          
+          {error && (
+            <div className="error-message" style={{ marginBottom: 'var(--space-lg)' }}>
+              <span>⚠️</span>
+              <span>{error}</span>
+            </div>
+          )}
+          
+          {/* Main Grid */}
+          <div className="dashboard-grid">
+            {/* Completed Submissions */}
+            <div className="card dashboard-section">
+              <h3>
+                <span>✅ Completed Submissions</span>
+                <span className="count-badge">{submissions.length}</span>
+              </h3>
+              
+              <div className="submission-list">
+                {submissions.length === 0 ? (
+                  <div className="empty-state">
+                    <div className="empty-state-icon">📭</div>
+                    <p>No submissions yet</p>
+                  </div>
+                ) : (
+                  submissions.map(sub => {
+                    const isChecked = checkedSubmissions.find(s => s.id === sub.id);
+                    const isSelected = selectedSubmission?.id === sub.id;
+                    const passed = sub.score >= passThreshold;
+                    
+                    return (
+                      <div
+                        key={sub.id}
+                        className={`submission-item ${isSelected ? 'selected' : ''}`}
+                      >
+                        <input
+                          type="checkbox"
+                          className="submission-checkbox"
+                          checked={!!isChecked}
+                          onChange={() => toggleSubmissionCheck(sub)}
+                        />
+                        <div
+                          className="submission-info"
+                          onClick={() => setSelectedSubmission(sub)}
+                          style={{ cursor: 'pointer' }}
+                        >
+                          <div className="submission-name">{sub.studentName}</div>
+                          <div className="submission-meta">
+                            {formatDateTime(sub.submittedAt || sub.serverTimestamp)}
+                          </div>
+                        </div>
+                        <div className={`submission-score ${passed ? 'pass' : 'fail'}`}>
+                          {sub.score}%
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+              
+              {submissions.length > 0 && (
+                <button
+                  className="btn btn-primary ai-overview-btn"
+                  onClick={generateAIOverview}
+                  disabled={checkedSubmissions.length === 0 || loadingOverview}
+                >
+                  {loadingOverview ? (
+                    <>
+                      <span className="spinner spinner-small"></span>
+                      <span>Analyzing...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>🤖</span>
+                      <span>AI Overview ({checkedSubmissions.length} selected)</span>
+                    </>
+                  )}
+                </button>
+              )}
+            </div>
+            
+            {/* In Progress */}
+            <div className="card dashboard-section">
+              <h3>
+                <span>⏳ Currently Working</span>
+                <span className="count-badge">{inProgress.length}</span>
+              </h3>
+              
+              {inProgress.length === 0 ? (
+                <div className="empty-state">
+                  <div className="empty-state-icon">🎯</div>
+                  <p>No students currently working</p>
+                </div>
+              ) : (
+                inProgress.map((prog, idx) => (
+                  <div key={idx} className="progress-item">
+                    <div className="progress-item-header">
+                      <span className="progress-item-name">{prog.studentName}</span>
+                      <span className="progress-item-percent">{prog.percentComplete}%</span>
+                    </div>
+                    <div className="progress-item-time">
+                      Last activity: {getTimeAgo(prog.lastUpdate)}
+                    </div>
+                    <div className="progress-item-bar">
+                      <div
+                        className="progress-item-fill"
+                        style={{ width: `${prog.percentComplete}%` }}
+                      ></div>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+          
+          {/* AI Overview Panel */}
+          {aiOverview && (
+            <div className="ai-overview-panel">
+              <div className="ai-overview-header">
+                <div className="ai-overview-icon">🤖</div>
+                <div>
+                  <div className="ai-overview-title">AI Class Analysis</div>
+                  <div className="ai-overview-subtitle">
+                    Based on {checkedSubmissions.length} student submission{checkedSubmissions.length !== 1 ? 's' : ''}
+                  </div>
+                </div>
+              </div>
+              
+              <div className="ai-overview-summary">
+                {aiOverview.summary}
+              </div>
+              
+              <div className="ai-overview-grid">
+                <div className="ai-overview-section">
+                  <h4>💪 Common Strengths</h4>
+                  <ul>
+                    {aiOverview.commonStrengths?.map((s, i) => (
+                      <li key={i}>{s}</li>
+                    ))}
+                  </ul>
+                </div>
+                
+                <div className="ai-overview-section">
+                  <h4>⚠️ Common Misconceptions</h4>
+                  <ul>
+                    {aiOverview.commonMisconceptions?.map((m, i) => (
+                      <li key={i}>{m}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              
+              {aiOverview.representativeGoodExample && (
+                <div className="ai-overview-section">
+                  <h4>✨ Example of Good Response</h4>
+                  <div className="ai-overview-quote">
+                    "{aiOverview.representativeGoodExample}"
+                  </div>
+                </div>
+              )}
+              
+              {aiOverview.representativeMisconceptionExample && (
+                <div className="ai-overview-section">
+                  <h4>📝 Typical Error Pattern</h4>
+                  <div className="ai-overview-quote">
+                    {aiOverview.representativeMisconceptionExample}
+                  </div>
+                </div>
+              )}
+              
+              <div className="ai-overview-section">
+                <h4>📚 Teaching Suggestions</h4>
+                <ul>
+                  {aiOverview.teachingSuggestions?.map((s, i) => (
+                    <li key={i}>{s}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
+          
+          {/* Submission Detail Panel */}
+          {selectedSubmission && (
+            <div className="card detail-panel">
+              <div className="detail-header">
+                <div>
+                  <h3 className="detail-title">{selectedSubmission.studentName}</h3>
+                  <p className="detail-meta">
+                    Submitted: {formatDateTime(selectedSubmission.submittedAt || selectedSubmission.serverTimestamp)}
+                  </p>
+                </div>
+                <div className={`detail-score ${selectedSubmission.score >= passThreshold ? 'pass' : 'fail'}`}>
+                  {selectedSubmission.score}%
+                </div>
+              </div>
+              
+              {selectedSubmission.studentComments && (
+                <div className="student-comments">
+                  <div className="student-comments-label">Student Comments</div>
+                  <p>{selectedSubmission.studentComments}</p>
+                </div>
+              )}
+              
+              <h4 style={{ marginBottom: 'var(--space-md)' }}>Answers</h4>
+              
+              {TASKS.map((task, idx) => {
+                const answer = selectedSubmission.answers?.[task.id];
+                const state = selectedSubmission.questionStates?.[task.id];
+                
+                const getAnswerText = () => {
+                  if (!answer) return 'No answer';
+                  if (answer.text) return answer.text;
+                  if (answer.selected !== undefined) {
+                    if (task.type === 'multiple-choice') {
+                      return task.options[answer.selected] || 'N/A';
+                    }
+                    return answer.selected ? 'True' : 'False';
+                  }
+                  return 'N/A';
+                };
+                
+                return (
+                  <div key={task.id} className="answer-detail">
+                    <div className="answer-question-text">
+                      Q{idx + 1}: {task.question}
+                    </div>
+                    <div className="answer-response">
+                      <div className="answer-response-label">Student's Answer</div>
+                      <p>{getAnswerText()}</p>
+                    </div>
+                    {state?.aiGrading && (
+                      <div className="answer-ai-feedback">
+                        <div className="answer-ai-score">
+                          AI Score: {state.aiGrading.score}%
+                        </div>
+                        <p>{state.aiGrading.feedback}</p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+              
+              <button
+                className="btn btn-secondary"
+                onClick={() => setSelectedSubmission(null)}
+                style={{ marginTop: 'var(--space-lg)' }}
+              >
+                Close Details
+              </button>
+            </div>
+          )}
+        </div>
+      );
+    }
+    
+    // =====================================================
+    // MAIN APP
+    // =====================================================
+    
+    function App() {
+      const [screen, setScreen] = useState('entry');
+      const [studentName, setStudentName] = useState('');
+      const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+      const [answers, setAnswers] = useState({});
+      const [suppAnswers, setSuppAnswers] = useState({});
+      const [questionStates, setQuestionStates] = useState({});
+      const [submission, setSubmission] = useState(null);
+      
+      // Handle URL hash for direct teacher access
+      useEffect(() => {
+        const handleHash = () => {
+          if (window.location.hash === '#teacher') {
+            setScreen('teacher-login');
+          }
+        };
+        handleHash();
+        window.addEventListener('hashchange', handleHash);
+        return () => window.removeEventListener('hashchange', handleHash);
+      }, []);
+      
+      // Save progress on state changes
+      useEffect(() => {
+        if (studentName && Object.keys(questionStates).length > 0) {
+          saveProgressToServer(studentName, questionStates, currentQuestionIndex, answers);
+        }
+      }, [questionStates, currentQuestionIndex, studentName, answers]);
+      
+      // Current task
+      const currentTask = TASKS[currentQuestionIndex];
+      const currentState = questionStates[currentTask?.id] || {};
+      
+      // Handle student start
+      const handleStudentStart = (name, savedProgress) => {
+        setStudentName(name);
+        
+        if (savedProgress) {
+          setQuestionStates(savedProgress.questionStates || {});
+          setAnswers(savedProgress.answers || {});
+          setCurrentQuestionIndex(Math.min(
+            savedProgress.currentQuestion || 0,
+            TASKS.length - 1
+          ));
+        }
+        
+        setScreen('homework');
+      };
+      
+      // Handle main question submission
+      const handleMainSubmit = async () => {
+        const task = currentTask;
+        const answer = answers[task.id];
+        
+        let isCorrect = false;
+        let feedback = task.explanation;
+        let aiGrading = null;
+        let partialScore = null;
+        
+        if (task.type === 'multiple-choice') {
+          isCorrect = answer?.selected === task.correctAnswer;
+        } else if (task.type === 'true-false') {
+          isCorrect = answer?.selected === task.correctAnswer;
+        } else if (task.type === 'free-text') {
+          aiGrading = await gradeTextAnswer(task.question, answer?.text || '', task.correctAnswer);
+          isCorrect = aiGrading.isCorrect || aiGrading.score >= 70;
+          feedback = aiGrading.feedback;
+        } else if (task.type === 'ordering') {
+          // Check if order matches exactly
+          const userOrder = answer?.order || [];
+          isCorrect = task.correctOrder.every((correctIdx, position) => userOrder[position] === correctIdx);
+          
+          // Calculate partial score
+          if (!isCorrect) {
+            const correctCount = task.correctOrder.filter((correctIdx, position) => userOrder[position] === correctIdx).length;
+            partialScore = Math.round((correctCount / task.correctOrder.length) * 100);
+            feedback = `${correctCount} of ${task.correctOrder.length} items in correct position. ${task.explanation}`;
+          }
+        } else if (task.type === 'matching') {
+          // Check all pairs
+          const userPairs = answer?.pairs || {};
+          let correctCount = 0;
+          
+          Object.keys(task.correctPairs).forEach(leftIdx => {
+            if (userPairs[leftIdx] === task.correctPairs[leftIdx]) {
+              correctCount++;
+            }
+          });
+          
+          isCorrect = correctCount === Object.keys(task.correctPairs).length;
+          
+          if (!isCorrect) {
+            partialScore = Math.round((correctCount / Object.keys(task.correctPairs).length) * 100);
+            feedback = `${correctCount} of ${Object.keys(task.correctPairs).length} pairs correct. ${task.explanation}`;
+          }
+        } else if (task.type === 'fill-blanks') {
+          const userBlanks = answer?.blanks || {};
+          let correctCount = 0;
+          
+          Object.keys(task.blanks).forEach(blankId => {
+            const blankConfig = task.blanks[blankId];
+            const userAnswer = (userBlanks[blankId] || '').toLowerCase().trim();
+            
+            if (userAnswer === blankConfig.answer.toLowerCase()) {
+              correctCount++;
+            } else if (blankConfig.acceptAlternatives) {
+              if (blankConfig.acceptAlternatives.some(alt => alt.toLowerCase() === userAnswer)) {
+                correctCount++;
+              }
+            }
+          });
+          
+          const totalBlanks = Object.keys(task.blanks).length;
+          isCorrect = correctCount === totalBlanks;
+          
+          if (!isCorrect) {
+            partialScore = Math.round((correctCount / totalBlanks) * 100);
+            feedback = `${correctCount} of ${totalBlanks} blanks correct. ${task.explanation}`;
+          }
+        } else if (task.type === 'categorise') {
+          const userCategories = answer?.categories || {};
+          let correctCount = 0;
+          let totalItems = task.items.length;
+          
+          Object.keys(userCategories).forEach(catIdx => {
+            userCategories[catIdx].forEach(item => {
+              if (item.correctCategory === parseInt(catIdx)) {
+                correctCount++;
+              }
+            });
+          });
+          
+          isCorrect = correctCount === totalItems;
+          
+          if (!isCorrect) {
+            partialScore = Math.round((correctCount / totalItems) * 100);
+            feedback = `${correctCount} of ${totalItems} items correctly categorised. ${task.explanation}`;
+          }
+        } else if (task.type === 'multiple-response') {
+          const userSelected = answer?.selected || [];
+          const correctAnswers = task.correctAnswers;
+          
+          // Count correct selections and incorrect selections
+          const correctSelections = userSelected.filter(idx => correctAnswers.includes(idx)).length;
+          const incorrectSelections = userSelected.filter(idx => !correctAnswers.includes(idx)).length;
+          const missedCorrect = correctAnswers.filter(idx => !userSelected.includes(idx)).length;
+          
+          isCorrect = correctSelections === correctAnswers.length && incorrectSelections === 0;
+          
+          if (!isCorrect) {
+            // Partial credit: correct selections - wrong selections, min 0
+            const score = Math.max(0, correctSelections - incorrectSelections);
+            partialScore = Math.round((score / correctAnswers.length) * 100);
+            
+            let feedbackParts = [];
+            if (correctSelections > 0) feedbackParts.push(`${correctSelections} correct`);
+            if (incorrectSelections > 0) feedbackParts.push(`${incorrectSelections} incorrect`);
+            if (missedCorrect > 0) feedbackParts.push(`${missedCorrect} missed`);
+            feedback = `${feedbackParts.join(', ')}. ${task.explanation}`;
+          }
+        } else if (task.type === 'cloze-dropdown') {
+          const userSelections = answer?.selections || {};
+          let correctCount = 0;
+          
+          Object.keys(task.blanks).forEach(blankId => {
+            if (task.blanks[blankId].correctIndex === userSelections[blankId]) {
+              correctCount++;
+            }
+          });
+          
+          const totalBlanks = Object.keys(task.blanks).length;
+          isCorrect = correctCount === totalBlanks;
+          
+          if (!isCorrect) {
+            partialScore = Math.round((correctCount / totalBlanks) * 100);
+            feedback = `${correctCount} of ${totalBlanks} selections correct. ${task.explanation}`;
+          }
+        }
+        
+        const needsRetry = task.type === 'free-text' && aiGrading?.score < 50;
+        const needsSupplementary = !isCorrect && !needsRetry && task.supplementary;
+        
+        const newState = {
+          mainSubmitted: true,
+          isCorrect,
+          feedback,
+          aiGrading,
+          partialScore,
+          needsRetry,
+          needsSupplementary,
+          complete: isCorrect && !task.supplementary,
+          attempts: (currentState.attempts || 0) + 1
+        };
+        
+        setQuestionStates(prev => ({
+          ...prev,
+          [task.id]: newState
+        }));
+      };
+      
+      // Handle supplementary question submission
+      const handleSuppSubmit = () => {
+        const task = currentTask;
+        const suppTask = task.supplementary;
+        const suppAnswer = suppAnswers[task.id];
+        const state = questionStates[task.id];
+        
+        let correct = false;
+        if (suppTask.type === 'multiple-choice') {
+          correct = suppAnswer?.selected === suppTask.correctAnswer;
+        } else if (suppTask.type === 'true-false') {
+          correct = suppAnswer?.selected === suppTask.correctAnswer;
+        }
+        
+        const newSuppAttempts = (state.suppAttempts || 0) + 1;
+        const maxAttempts = CONFIG.MAX_SUPPLEMENTARY_ATTEMPTS;
+        
+        if (correct || newSuppAttempts >= maxAttempts) {
+          // Completed - show feedback permanently
+          const newState = {
+            ...state,
+            needsSupplementary: true,
+            suppAttempts: newSuppAttempts,
+            suppSubmitted: true,
+            suppCorrect: correct,
+            suppAnswerSaved: suppAnswer,
+            supplementaryComplete: true,
+            complete: true,
+            canProceedAfterSupp: false,
+            showCompletedFeedback: true
+          };
+          
+          setQuestionStates(prev => ({
+            ...prev,
+            [task.id]: newState
+          }));
+          
+          // Allow proceeding after delay
+          setTimeout(() => {
+            setQuestionStates(prev => ({
+              ...prev,
+              [task.id]: {
+                ...prev[task.id],
+                canProceedAfterSupp: true
+              }
+            }));
+          }, CONFIG.PROCEED_DELAY);
+        } else {
+          // Incorrect but can retry
+          const newState = {
+            ...state,
+            needsSupplementary: true,
+            suppAttempts: newSuppAttempts,
+            suppSubmitted: true,
+            suppCorrect: false,
+            suppAnswerSaved: suppAnswer
+          };
+          
+          setQuestionStates(prev => ({
+            ...prev,
+            [task.id]: newState
+          }));
+          
+          // Reset for retry after delay
+          setTimeout(() => {
+            setQuestionStates(prev => ({
+              ...prev,
+              [task.id]: {
+                ...prev[task.id],
+                suppSubmitted: false
+              }
+            }));
+            setSuppAnswers(prev => ({
+              ...prev,
+              [task.id]: null
+            }));
+          }, CONFIG.PROCEED_DELAY);
+        }
+      };
+      
+      // Navigation
+      const handleNext = () => {
+        if (currentQuestionIndex < TASKS.length - 1) {
+          setCurrentQuestionIndex(currentQuestionIndex + 1);
+        } else {
+          setScreen('review');
+        }
+      };
+      
+      const handlePrev = () => {
+        if (currentQuestionIndex > 0) {
+          setCurrentQuestionIndex(currentQuestionIndex - 1);
+        }
+      };
+      
+      // Handle review submission
+      const handleReviewSubmit = (score) => {
+        setSubmission({
+          studentName,
+          answers,
+          questionStates,
+          score: score.percentage,
+          earnedPoints: score.earned,
+          totalPoints: score.total,
+          homeworkTitle: CONFIG.title,
+          homeworkSubject: CONFIG.subject
+        });
+        setScreen('submit');
+      };
+      
+      // Calculate progress
+      const getProgress = () => {
+        const completed = Object.values(questionStates).filter(s => s.complete).length;
+        const incorrect = Object.values(questionStates).filter(s => s.mainSubmitted && !s.isCorrect && !s.needsRetry).length;
+        return {
+          completed,
+          incorrect,
+          total: TASKS.length,
+          percentage: TASKS.length > 0 ? Math.round((completed / TASKS.length) * 100) : 0
+        };
+      };
+      
+      const getQuestionStatus = (task, index) => {
+        const state = questionStates[task.id];
+        if (!state) return 'pending';
+        if (state.complete && state.isCorrect) return 'correct';
+        if (state.complete && !state.isCorrect) return 'incorrect';
+        if (state.mainSubmitted || state.needsRetry) return 'in-progress';
+        return 'pending';
+      };
+      
+      const canNavigateTo = (index) => {
+        // Can always go to current or previous questions
+        if (index <= currentQuestionIndex) return true;
+        
+        // Can go forward if current question is complete (or has supplementary complete)
+        const currentState = questionStates[currentTask?.id];
+        if (!currentState) return index === 0;
+        
+        // If current question is fully complete, can go to next
+        if (currentState.complete) return true;
+        
+        // If answered but needs supplementary that's complete
+        if (currentState.mainSubmitted && !currentState.needsRetry) {
+          if (!currentState.needsSupplementary) return true;
+          if (currentState.supplementaryComplete && currentState.canProceedAfterSupp !== false) return true;
+        }
+        
+        return false;
+      };
+      
+      const handleQuestionClick = (index) => {
+        if (canNavigateTo(index)) {
+          setCurrentQuestionIndex(index);
+        }
+      };
+      
+      const progress = getProgress();
+      
+      // =====================================================
+      // RENDER
+      // =====================================================
+      
+      // Entry screen
+      if (screen === 'entry') {
+        return (
+          <div className="app-container">
+            <EntryScreen
+              onStudentStart={handleStudentStart}
+              onTeacherLogin={() => setScreen('teacher-login')}
+            />
+          </div>
+        );
+      }
+      
+      // Teacher login
+      if (screen === 'teacher-login') {
+        return (
+          <div className="app-container">
+            <TeacherLoginScreen
+              onLogin={() => setScreen('dashboard')}
+              onBack={() => {
+                window.location.hash = '';
+                setScreen('entry');
+              }}
+            />
+          </div>
+        );
+      }
+      
+      // Teacher dashboard
+      if (screen === 'dashboard') {
+        return (
+          <TeacherDashboard
+            onLogout={() => {
+              window.location.hash = '';
+              setScreen('entry');
+            }}
+          />
+        );
+      }
+      
+      // Review screen
+      if (screen === 'review') {
+        return (
+          <div className="app-container">
+            <div className="app-header">
+              <h1>{CONFIG.title}</h1>
+              <p className="subtitle">{CONFIG.subject}</p>
+            </div>
+            <ReviewScreen
+              questionStates={questionStates}
+              answers={answers}
+              onSubmit={handleReviewSubmit}
+              onBack={() => setScreen('homework')}
+            />
+          </div>
+        );
+      }
+      
+      // Submission form
+      if (screen === 'submit') {
+        return (
+          <div className="app-container">
+            <div className="app-header">
+              <h1>{CONFIG.title}</h1>
+              <p className="subtitle">{CONFIG.subject}</p>
+            </div>
+            <SubmissionForm
+              submission={submission}
+              onSubmitSuccess={(sub) => {
+                setSubmission(sub);
+                setScreen('success');
+              }}
+              onBack={() => setScreen('review')}
+            />
+          </div>
+        );
+      }
+      
+      // Success screen
+      if (screen === 'success') {
+        return (
+          <div className="app-container">
+            <SuccessScreen 
+              submission={submission}
+              questions={TASKS}
+              questionStates={questionStates}
+              answers={answers}
+            />
+          </div>
+        );
+      }
+      
+      // Main homework screen
+      return (
+        <div className="app-container">
+          {/* Header */}
+          <div className="app-header">
+            <h1>{CONFIG.title}</h1>
+            <p className="subtitle">{CONFIG.subject}</p>
+            <div className="header-meta">
+              <span>👤 {studentName}</span>
+              {CONFIG.yearGroup && <span>📚 {CONFIG.yearGroup}</span>}
+            </div>
+          </div>
+          
+          {/* Progress */}
+          <div className="progress-section">
+            <div className="progress-header">
+              <span className="progress-label">Your Progress</span>
+              <span className="progress-stats">
+                {progress.completed} / {progress.total} completed
+              </span>
+            </div>
+            
+            {/* Clickable Question Tracker */}
+            <div className="question-tracker">
+              {TASKS.map((task, index) => {
+                const status = getQuestionStatus(task, index);
+                const isCurrent = index === currentQuestionIndex;
+                const canNavigate = canNavigateTo(index);
+                
+                let className = 'question-tracker-item';
+                if (isCurrent) className += ' current';
+                else if (status === 'correct') className += ' correct';
+                else if (status === 'incorrect') className += ' incorrect';
+                else if (status === 'in-progress') className += ' in-progress';
+                if (!canNavigate && !isCurrent) className += ' locked';
+                
+                return (
+                  <div
+                    key={task.id}
+                    className={className}
+                    onClick={() => handleQuestionClick(index)}
+                    title={`Question ${index + 1}${!canNavigate && !isCurrent ? ' (complete current question first)' : ''}`}
+                  >
+                    {index + 1}
+                  </div>
+                );
+              })}
+            </div>
+            
+            {/* Progress Summary */}
+            <div className="progress-summary">
+              <div className="progress-summary-item">
+                <span className="progress-summary-dot correct"></span>
+                <span>{progress.completed} correct</span>
+              </div>
+              <div className="progress-summary-item">
+                <span className="progress-summary-dot incorrect"></span>
+                <span>{progress.incorrect} need review</span>
+              </div>
+              <div className="progress-summary-item">
+                <span className="progress-summary-dot pending"></span>
+                <span>{progress.total - progress.completed - progress.incorrect} remaining</span>
+              </div>
+            </div>
+          </div>
+          
+          {/* Instructions */}
+          {CONFIG.instructions && (
+            <div className="instructions-box">
+              <span className="instructions-icon">📋</span>
+              <p className="instructions-text">{CONFIG.instructions}</p>
+            </div>
+          )}
+          
+          {/* Question Card */}
+          {currentTask && (
+            <QuestionCard
+              task={currentTask}
+              questionNumber={currentQuestionIndex + 1}
+              totalQuestions={TASKS.length}
+              answer={answers[currentTask.id]}
+              setAnswer={(ans) => setAnswers({ ...answers, [currentTask.id]: ans })}
+              suppAnswer={suppAnswers[currentTask.id]}
+              setSuppAnswer={(ans) => setSuppAnswers({ ...suppAnswers, [currentTask.id]: ans })}
+              state={currentState}
+              onMainSubmit={handleMainSubmit}
+              onSuppSubmit={handleSuppSubmit}
+              onNext={handleNext}
+              onPrev={handlePrev}
+              isFirst={currentQuestionIndex === 0}
+              isLast={currentQuestionIndex === TASKS.length - 1}
+            />
+          )}
+        </div>
+      );
+    }
+    
+    // =====================================================
+    // RENDER APP
+    // =====================================================
+    
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
